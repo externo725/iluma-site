@@ -1,5 +1,4 @@
 ---
-import Stage3D from '../../components/Stage3D.astro';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -37,9 +36,7 @@ const related = posts.filter((p) => p.related.includes(d.slug)).slice(0, 3);
       <div class="detail">
         <div class="ph">
           {SITE.campaign.active && <span class="badge campaign-only">%{SITE.campaign.discount} indirim</span>}
-          {d.slug === 'ilumax'
-            ? <Stage3D src={d.image} alt={`${d.name} ${d.type.toLowerCase()}`} widths={[480, 760, 1100]} sizes="(max-width: 900px) 100vw, 50vw" />
-            : <Image src={d.image} alt={`${d.name} ${d.type.toLowerCase()}`} widths={[480, 760, 1100]} sizes="(max-width: 900px) 100vw, 50vw" format="webp" quality={80} loading="eager" fetchpriority="high" />}
+          <Image src={d.image} alt={`${d.name} ${d.type.toLowerCase()}`} widths={[480, 760, 1100]} sizes="(max-width: 900px) 100vw, 50vw" format="webp" quality={80} loading="eager" fetchpriority="high" />
         </div>
         <div>
           <span class="eyebrow">{d.type}</span>

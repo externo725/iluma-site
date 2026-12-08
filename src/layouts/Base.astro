@@ -178,8 +178,8 @@ const nav: [string, string][] = [
   </div></footer>
   <a class="wa-float" href={waLink()} target="_blank" rel="noopener" aria-label="WhatsApp ile yazın" data-wa-track="yuzen-buton"><Icon name="wa" /><span>WhatsApp</span></a>
   <nav class="mbar" aria-label="Hızlı iletişim">
-    <a class="mbar-wa" href={waLink()} target="_blank" rel="noopener" data-wa-track="alt-bar"><Icon name="wa" /><span>WhatsApp'tan yaz</span></a>
-    <a class="mbar-tel" href={telLink} data-call-track="alt-bar"><Icon name="phone" /><span>Hemen ara</span></a>
+    <a class="mbar-wa" href={waLink()} target="_blank" rel="noopener" data-wa-track="alt-bar"><Icon name="wa" /><span>WhatsApp</span></a>
+    <a class="mbar-tel" href={telLink} data-call-track="alt-bar"><Icon name="phone" /><span>Ara</span></a>
   </nav>
   {anyTracking && <Consent />}
   <script is:inline define:vars={{ end: SITE.campaign.endsAt, metaPixelId, tiktokPixelId, ga4Id, gtmId, ads }}>
