@@ -1,6 +1,6 @@
 # İLUMA web sitesi
 
-Astro ile yapılmış, Vercel'de yayınlanmaya hazır statik site. Tasarım: A · Altın Işık.
+Astro ile yapılmış, GitHub Pages'te yayınlanan statik site. Tasarım: A · Altın Işık.
 
 ## En sık değişecek yerler
 
@@ -62,7 +62,7 @@ Tüm adresler `src/lib/routes.ts` dosyasında tek yerde tanımlıdır. Yeni şeh
 
 ## Tema
 
-Site katalogla aynı açık temayla açılır (fildişi zemin, siyah logo). Sağ üstteki düğme karanlık temaya geçirir; seçim tarayıcıda saklanır.
+Site cihazın ayarını izler: telefon veya bilgisayar karanlık moddaysa karanlık temayla, değilse açık temayla açılır. Dark Reader gibi bir karanlık mod eklentisi açıksa site kendi karanlık temasına geçer ve eklentinin renkleri yeniden çevirmesini kilitler. Sağ üstteki düğmeyle yapılan seçim tarayıcıda saklanır ve otomatik ayarın önüne geçer.
 
 ## Ölçüm ve KVKK
 

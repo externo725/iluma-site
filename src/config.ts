@@ -8,7 +8,7 @@ export const SITE = {
   slogan: 'Güzellik güçtür, gücünü koru.',
   url: 'https://www.ilumamedical.com',
 
-  // WhatsApp: ülke koduyla, boşluksuz (katalogdaki numara — onay bekliyor)
+  // WhatsApp: ülke koduyla, boşluksuz
   whatsapp: '905340372129',
   phoneDisplay: '0534 037 21 29',
   email: 'ilumamedikal01@gmail.com',
@@ -25,7 +25,7 @@ export const SITE = {
   social: {
     instagram: 'https://www.instagram.com/ilumamedical',
     instagramService: 'https://www.instagram.com/ilumateknikservis',
-    tiktok: 'https://www.tiktok.com/@ilumamedical', // hesap adı onay bekliyor
+    tiktok: 'https://www.tiktok.com/@ilumamedical',
   },
 
   // Kampanya: bitiş anında indirim rozetleri ve geri sayım otomatik gizlenir

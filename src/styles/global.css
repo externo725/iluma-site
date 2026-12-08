@@ -17,12 +17,12 @@
   --bg:#faf7f0;--bg2:#f2ece0;--card:#fffdf8;--ink:#15120d;--mut:#6a6154;--soft:#3d362c;
   --gold:#b08a43;--gold2:#8c6a2a;--goldA:#e5c98d;--goldB:#c19a51;--btnInk:#1a1408;
   --line:rgba(140,106,42,.22);--glow:rgba(176,138,67,.18);--hdr:rgba(250,247,240,.88);
-  --shade:0 24px 60px rgba(60,44,16,.14);--r:22px;color-scheme:light
+  --shade:0 24px 60px rgba(60,44,16,.14);--r:22px;color-scheme:only light
 }
 html[data-theme=dark]{--mark:url(/mark-light.png);
-  --bg:#0b0a09;--bg2:#14120e;--card:#1a1712;--ink:#f3ede2;--mut:#a9a193;--soft:#d9d1c3;
-  --gold:#c9a45c;--gold2:#e8cf96;--goldA:#e8cf96;--goldB:#c9a45c;
-  --line:rgba(201,164,92,.2);--glow:rgba(201,164,92,.22);--hdr:rgba(11,10,9,.86);
+  --bg:#0e0c0a;--bg2:#17140f;--card:#1f1b15;--ink:#f6f1e7;--mut:#c4bba9;--soft:#e4dccd;
+  --gold:#d4ae66;--gold2:#ecd29a;--goldA:#ecd29a;--goldB:#d4ae66;
+  --line:rgba(236,210,154,.28);--glow:rgba(212,174,102,.24);--hdr:rgba(14,12,10,.92);
   --shade:0 30px 70px rgba(0,0,0,.55);color-scheme:dark
 }
 *{box-sizing:border-box;min-width:0}
@@ -418,3 +418,41 @@ html[data-theme=dark] .btn.ghost{color:var(--ink)}html[data-theme=dark] .btn.wa{
 @media(prefers-reduced-motion:reduce){.prod,.help a,.contact-box,.cards a,.cmp-cards article{animation:none}}
 @media(max-width:900px){.facts-in div:nth-child(-n+2){border-bottom-color:var(--line)}}
 @media(max-width:380px){.hdr-ig{display:none}}
+
+/* ===== Karanlık tema: okunurluk ve ayrışma ===== */
+.nav a{white-space:nowrap}
+@media(min-width:1081px) and (max-width:1400px){.nav{gap:14px;font-size:14px}.top{gap:14px}}
+html[data-theme=dark] body{background:var(--bg)}
+html[data-theme=dark] .nav{color:var(--soft)}
+html[data-theme=dark] .band.alt,html[data-theme=dark] .foot{background:var(--bg2)}
+html[data-theme=dark] .foot-in{color:var(--mut)}
+html[data-theme=dark] .foot h4{color:var(--gold2)}
+html[data-theme=dark] .icon-btn{border-color:rgba(236,210,154,.38);background:rgba(255,255,255,.03)}
+html[data-theme=dark] .btn{color:#17120a}
+html[data-theme=dark] .btn.ghost{color:var(--ink);border-color:rgba(236,210,154,.45);background:rgba(255,255,255,.04)}
+html[data-theme=dark] .btn.wa,html[data-theme=dark] .mbar-wa,html[data-theme=dark] .cb-wa{background:#1fae54;color:#fff}
+html[data-theme=dark] .cb-tel,html[data-theme=dark] .mbar-tel,html[data-theme=dark] .contact-box .cb-tel{color:#17120a}
+html[data-theme=dark] .badge{color:#17120a;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+html[data-theme=dark] .prod .ph,html[data-theme=dark] .hh-img,html[data-theme=dark] .detail .ph,html[data-theme=dark] .res img{background:#050403;box-shadow:inset 0 0 0 1px rgba(236,210,154,.12)}
+html[data-theme=dark] .prod .ph::after,html[data-theme=dark] .hh-img::after{content:"";position:absolute;inset:auto 0 0;height:28%;background:linear-gradient(transparent,rgba(31,27,21,.55));pointer-events:none}
+html[data-theme=dark] .hh-img{position:relative}
+html[data-theme=dark] .prod .tl,html[data-theme=dark] .help span,html[data-theme=dark] .more-links a,html[data-theme=dark] .lnk{color:var(--gold2)}
+html[data-theme=dark] .opts button{background:var(--bg2);color:var(--ink)}
+html[data-theme=dark] .opts button:hover,html[data-theme=dark] .opts button:focus-visible{background:#2a241b}
+html[data-theme=dark] .specs th{color:var(--mut)}html[data-theme=dark] .specs td{color:var(--ink)}
+html[data-theme=dark] .chips span,html[data-theme=dark] .chips a,html[data-theme=dark] .quick a,html[data-theme=dark] .offer{color:var(--ink)}
+html[data-theme=dark] .faq summary{color:var(--ink)}
+html[data-theme=dark] .strip{background:#1a150d;color:#ecd29a;border-bottom:1px solid rgba(236,210,154,.2)}
+html[data-theme=dark] .contact-grid svg,html[data-theme=dark] .hdr-tel svg{background:#2a241b}
+html[data-theme=dark] input[type=range]::-webkit-slider-thumb{border-color:var(--bg)}
+html[data-theme=dark] ::selection{background:rgba(212,174,102,.4);color:#fff}
+html[data-theme=dark] img{color-scheme:normal}
+/* Karşılaştırma tablosu: satır çizgileri, sola hizalı başlıklar */
+.cmp{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1.5px solid var(--gold);border-radius:var(--r);overflow:hidden}
+.cmp th,.cmp td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.cmp tbody tr:last-child>*{border-bottom:0}
+.cmp th[scope=row],.cmp thead th:first-child{color:var(--mut);font-weight:600}
+.cmp td{color:var(--soft)}
+.cmp thead th{background:var(--bg2)}
+.cmp thead th a{font:700 20px/1.2 Manrope,system-ui,sans-serif;letter-spacing:-.01em}
+.cmp tbody tr:nth-child(even){background:rgba(176,138,67,.05)}

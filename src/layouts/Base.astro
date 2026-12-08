@@ -59,15 +59,40 @@ const nav: [string, string][] = [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#faf7f0" />
   <script is:inline>
-    (function(){var d=document.documentElement;d.classList.remove('no-js');var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='dark')t='light';d.dataset.theme=t})();
+    /* Tema: önce kullanıcının seçimi, yoksa cihazın karanlık mod ayarı.
+       Dark Reader gibi bir karanlık mod eklentisi açıksa sitenin kendi karanlık teması açılır
+       ve eklentiye kilit verilir; böylece eklenti renkleri ikinci kez çevirip sayfayı bozmaz. */
+    (function(){
+      var d=document.documentElement,w=window;d.classList.remove('no-js');
+      var mq=w.matchMedia?w.matchMedia('(prefers-color-scheme: dark)'):null,ext=false;
+      function saved(){try{return localStorage.getItem('tema')}catch(e){return null}}
+      function apply(){
+        var t=saved();if(t!=='dark'&&t!=='light')t=(ext||(mq&&mq.matches))?'dark':'light';
+        d.dataset.theme=t;
+        var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0b0a09':'#faf7f0';
+      }
+      w.__tema=apply;apply();
+      if(mq){mq.addEventListener?mq.addEventListener('change',apply):mq.addListener&&mq.addListener(apply)}
+      function found(){
+        return !!(document.querySelector('meta[name="darkreader"],style.darkreader')||d.hasAttribute('data-darkreader-mode')||d.hasAttribute('data-darkreader-scheme')||d.getAttribute('nighteye')==='active');
+      }
+      function check(){
+        if(ext||!found())return;
+        ext=true;apply();
+        if(!document.querySelector('meta[name="darkreader-lock"]')){var l=document.createElement('meta');l.name='darkreader-lock';document.head.appendChild(l)}
+      }
+      check();
+      if(w.MutationObserver){var o=new MutationObserver(check);o.observe(d,{attributes:true});if(document.head)o.observe(document.head,{childList:true})}
+    })();
   </script>
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
-  
-  <meta name="theme-color" content="#faf7f0" />
+
   <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
@@ -141,8 +166,9 @@ const nav: [string, string][] = [
     // tema
     document.querySelector('.theme')?.addEventListener('click', () => {
       const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = t;
       try { localStorage.setItem('tema', t); } catch {}
+      root.dataset.theme = t;
+      (window as any).__tema?.();
     });
     // geri sayım
     const end = new Date(cfg.end).getTime();
