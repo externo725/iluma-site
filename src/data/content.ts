@@ -11,7 +11,7 @@ export const reasons: [string, string][] = [
   ['Yapay zeka destekli', 'Veri tabanı destekli premium hizmet.'],
 ];
 
-export const gifts = ['Sedye', 'Etejer', 'Estetisyen koltuğu', 'Hydra facial'];
+export const gifts = ['Sedye', 'Etejer', 'Estetisyen koltuğu'];
 
 export const services = [
   'Anakart, ekran ve PLC ve power tamiratı',
