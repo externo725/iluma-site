@@ -9,17 +9,17 @@ import { SITE, telLink, waLink } from '../config';
 import { R } from '../lib/routes';
 import { abs, faqPage } from '../lib/schema';
 import { devices } from '../data/devices';
-import { faq } from '../data/content';
+import { faq, gifts } from '../data/content';
 
 const c = SITE.campaign;
 const list = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'İLUMA lazer epilasyon cihazları', itemListElement: devices.map((d, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(R.device(d.slug)), name: d.name })) };
 const faqTop = faq.slice(0, 4);
 ---
-<Base title="Profesyonel Lazer Epilasyon Cihazı: Türkiye Geneli Satış" description="Güzellik merkezleri için İLUMAX, İLUMA-PRO ve İLUMA-ICE diode lazer epilasyon cihazları. 73 ilde salonların tercihi, 2 yıl garanti, kurulum ve eğitim. Yıl sonu %40 indirim." schema={[list, faqPage(faqTop)]}>
+<Base title="Profesyonel Lazer Epilasyon Cihazı: Türkiye Geneli Satış" description="Salonlar için diode lazer epilasyon cihazı: İLUMAX, İLUMA-PRO, İLUMA-ICE. 81 ile teslimat, kurulum, eğitim, 2 yıl garanti ve 12 ay taksit. %40 indirim." schema={[list, faqPage(faqTop)]}>
   <section class="home-hero">
     <div class="wrap hh">
       <div class="hh-text">
-        
+        {c.active && <a class="offer campaign-only" href={R.campaign}><b>%{c.discount} indirim</b> · 12 ay peşinatsız taksit</a>}
         <h1>Güzellik merkezleri için lazer epilasyon cihazı</h1>
         <p class="sub">İLUMAX, İLUMA-PRO ve İLUMA-ICE. Orijinal İngiliz lambalı başlık, 2000 W güç, -25°C soğutma. Kurulum, eğitim ve servis bizden.</p>
         <div class="ctas">
@@ -28,6 +28,7 @@ const faqTop = faq.slice(0, 4);
         </div>
       </div>
       <div class="hh-img">
+        <ul class="hh-specs" aria-label="Öne çıkan özellikler"><li><b>2000 W</b>güç</li><li><b>-25°C</b>soğutma</li><li><b>2 yıl</b>garanti</li></ul>
         <Image src={devices[0].image} alt="İLUMAX çift başlıklı lazer epilasyon cihazı" widths={[420, 640, 900]} sizes="(max-width:900px) 92vw, 46vw" format="webp" quality={80} loading="eager" fetchpriority="high" />
       </div>
     </div>
@@ -46,12 +47,36 @@ const faqTop = faq.slice(0, 4);
     <div class="wrap">
       <h2>Cihazlar</h2>
       <p class="lead">Üç model de 2000 W güç, cilt analiz kamerası ve 2 yıl garantiyle gelir. Fark başlıkta.</p>
-      <div class="grid3">{devices.map((d) => <DeviceCard d={d} />)}</div>
+      <div class="grid3 swipe" data-swipe>{devices.map((d) => <DeviceCard d={d} />)}</div>
+      <div class="swipe-dots" aria-hidden="true">{devices.map(() => <i />)}</div>
       <div class="help">
-        <a href={`${R.devices}#cihaz-testi`}><b>Hangisi bana uygun?</b><span>3 soruluk testle öğrenin →</span></a>
-        <a href={R.compare}><b>Yan yana karşılaştır</b><span>Başlık, seans, soğutma →</span></a>
-        <a href={`${R.prices}#kazanc`}><b>Kendini kaç ayda öder?</b><span>Kazanç hesaplayıcı →</span></a>
+        <a href={`${R.devices}#cihaz-testi`}><b>Hangisi bana uygun?</b><span>3 soruluk testle öğrenin</span></a>
+        <a href={R.compare}><b>Yan yana karşılaştır</b><span>Başlık, seans, soğutma</span></a>
+        <a href={`${R.prices}#kazanc`}><b>Kendini kaç ayda öder?</b><span>Kazanç hesaplayıcı</span></a>
       </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="neden-iluma">
+    <div class="wrap">
+      <h2>Salonlar neden İLUMA seçiyor?</h2>
+      <p class="lead">Cihazı satıp bırakmıyoruz. Kurulumdan servise kadar tek muhatabınız biziz.</p>
+      <ul class="why2">
+        {[['Orijinal İngiliz lamba', '2000 W güç, 20 Joule, CE ve ISO belgeli üretim.'], ['Sınırsız atış', 'Atış sınırı yok, 2 yıl garanti.'], ['7/24 teknik servis', 'Arızada uzaktan ön değerlendirme ve hızlı müdahale.'], ['5-6 seansta %90', 'İLUMAX ve İLUMA-PRO ile kalıcı dökülme.'], ['12 ay vade farksız', 'Peşinatsız kredi kartı taksiti.'], ['Takas ve ikinci el', 'Eski cihazınız yenisinde indirime dönüşür.']].map(([t, p], i) => <li><span class="why2-n">{String(i + 1).padStart(2, '0')}</span><b>{t}</b><p>{p}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>4 adımda salonunuzda</h2>
+      <ol class="process">
+        <li><b>Teklif ve seçim</b><p>WhatsApp'tan yazın; salonunuza uygun modeli ve indirimli fiyatı aynı gün iletelim.</p></li>
+        <li><b>Teslimat ve kurulum</b><p>Türkiye'nin 81 iline teslimat. Kurulumu ekibimiz yapar.</p></li>
+        <li><b>Uygulayıcı eğitimi</b><p>Cihaz ayarları, cilt tipine göre atış ve güvenli kullanım eğitimi.</p></li>
+        <li><b>Servis ve destek</b><p>2 yıl garanti ve 7/24 destek hattı. Parça ve bakım bizden.</p></li>
+      </ol>
+      {c.active && <div class="finance campaign-only"><div><b>Her cihaza hediye salon paketi</b><p>{gifts.join(', ')}. {c.label} %{c.discount} indirimle birlikte.</p></div><a class="btn" href={R.campaign}>Kampanyayı incele</a></div>}
     </div>
   </section>
 

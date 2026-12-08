@@ -23,7 +23,10 @@ const { title, description, image = '/og.jpg', ogType = 'website', schema = [], 
 const cleanPath = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1');
 const canonical = abs(cleanPath);
 const fullTitle = title.includes('İLUMA') || title.length > 50 ? title : `${title} | İLUMA`;
-const { metaPixelId, tiktokPixelId, ga4Id } = SITE.analytics;
+const { metaPixelId, tiktokPixelId, ga4Id, gtmId } = SITE.analytics;
+const ads = SITE.googleAds;
+const anyTracking = !!(metaPixelId || tiktokPixelId || ga4Id || gtmId || ads.id);
+const ogAlt = 'İLUMA lazer epilasyon cihazları';
 
 const graph = {
   '@context': 'https://schema.org',
@@ -35,7 +38,7 @@ const graph = {
       alternateName: 'İLUMA Medikal',
       slogan: SITE.slogan,
       url: SITE.url,
-      logo: abs('/icon-512.png'),
+      logo: { '@type': 'ImageObject', url: abs('/icon-512.png'), width: 512, height: 512 },
       image: abs('/og.jpg'),
       telephone: `+${SITE.whatsapp}`,
       email: SITE.email,
@@ -93,10 +96,13 @@ const nav: [string, string][] = [
   <link rel="canonical" href={canonical} />
   <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
 
+  {SITE.verify.google && <meta name="google-site-verification" content={SITE.verify.google} />}
+  {SITE.verify.bing && <meta name="msvalidate.01" content={SITE.verify.bing} />}
+  {SITE.verify.yandex && <meta name="yandex-verification" content={SITE.verify.yandex} />}
   <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
+  {preload && <link rel="preload" as="image" href={preload}/>}
   <meta property="og:type" content={ogType === 'product' ? 'product' : ogType} />
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:site_name" content={SITE.name} />
@@ -104,10 +110,16 @@ const nav: [string, string][] = [
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={abs(image)} />
+  <meta property="og:image:alt" content={ogAlt} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={abs(image)} />
+  {(ga4Id || gtmId || ads.id) && <script is:inline>
+    /* Google Consent Mode v2: onay gelene kadar reklam ve analiz çerezleri kapalı */
+    window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+  </script>}
   <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 </head>
@@ -116,23 +128,34 @@ const nav: [string, string][] = [
   {SITE.campaign.active && <a class="strip campaign-only" href={R.campaign}>{SITE.campaign.label} <b>tüm cihazlarda %{SITE.campaign.discount} indirim</b><span class="strip-more"> · Peşinatsız 12 ay vade farksız taksit · Türkiye geneli teslimat · Her cihaza hediye salon paketi</span> <span class="cd-mini" aria-hidden="true">· <span data-cd="d">--</span> gün kaldı</span></a>}
   <header class="top">
     <a class="logo" href={R.home} aria-label="İLUMA Medical Technologies ana sayfa">
-      <img class="on-light" src="/logo-dark.png" alt="İLUMA Medical Technologies" width="492" height="200" />
-      <img class="on-dark" src="/logo-light.png" alt="" width="492" height="200" />
+      <img class="on-light" src="/logo-dark.webp" alt="İLUMA Medical Technologies" width="492" height="200"/>
+      <img class="on-dark" src="/logo-light.webp" alt="" width="492" height="200" loading="lazy" />
     </a>
     <nav class="nav" id="nav" aria-label="Ana menü">
       {nav.map(([href, label]) => <a href={href} aria-current={cleanPath === href || cleanPath.startsWith(href + '/') ? 'page' : undefined}>{label}</a>)}
+      <div class="nav-m">
+        <a class="btn wa" href={waLink()} target="_blank" rel="noopener" data-wa-track="menu"><Icon name="wa" />WhatsApp'tan fiyat al</a>
+        <a class="btn ghost" href={telLink} data-call-track="menu"><Icon name="phone" />{SITE.phoneDisplay}</a>
+        <p class="nav-h">Cihazlar</p>
+        <div class="nav-dev">{devices.map((d) => <a href={R.device(d.slug)}>{d.name}</a>)}<a href={R.compare}>Karşılaştır</a></div>
+        <div class="nav-row">
+          <button class="theme-m" type="button"><Icon name="sun" /><Icon name="moon" /><span>Tema</span></button>
+          <a href={SITE.social.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="ig" /></a>
+          <a href={SITE.social.tiktok} target="_blank" rel="noopener" aria-label="TikTok"><Icon name="tt" /></a>
+        </div>
+      </div>
     </nav>
     <button class="icon-btn theme" type="button" aria-label="Açık ve karanlık tema arasında geç"><Icon name="sun" /><Icon name="moon" /></button>
-    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü"><Icon name="menu" /></button>
     <a class="icon-btn hdr-ig" href={SITE.social.instagram} target="_blank" rel="noopener" aria-label={`Instagram: @${SITE.social.instagram.split('/').filter(Boolean).pop()}`}><Icon name="ig" /></a>
     <a class="hdr-tel" href={telLink} data-call-track="ust-menu"><Icon name="phone" /><span><small>Hemen arayın</small>{SITE.phoneDisplay}</span></a>
     <a class="btn wa hdr-wa" href={waLink()} target="_blank" rel="noopener" data-wa-track="ust-menu"><Icon name="wa" /><span>WhatsApp</span></a>
     <a class="icon-btn hdr-call" href={telLink} aria-label={`Ara: ${SITE.phoneDisplay}`} data-call-track="ust-menu-mobil"><Icon name="phone" /></a>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç"><Icon name="menu" /><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button>
   </header>
   <main id="icerik"><slot /></main>
   <footer class="foot"><div class="foot-in">
     <div>
-      <a class="logo" href={R.home}><img class="on-light" src="/logo-dark.png" alt="İLUMA Medical Technologies" width="492" height="200" loading="lazy" /><img class="on-dark" src="/logo-light.png" alt="" width="492" height="200" loading="lazy" /></a>
+      <a class="logo" href={R.home}><img class="on-light" src="/logo-dark.webp" alt="İLUMA Medical Technologies" width="492" height="200" loading="lazy" /><img class="on-dark" src="/logo-light.webp" alt="" width="492" height="200" loading="lazy" /></a>
       <p style="margin-top:14px">{SITE.slogan} Güzellik merkezleri için lazer epilasyon cihazları, kurulum, eğitim ve teknik servis. Adana merkezli; Türkiye geneline satış, teslimat ve kurulum.</p>
       <div class="icons">
         <a href={SITE.social.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="ig" /></a>
@@ -156,20 +179,20 @@ const nav: [string, string][] = [
     <a class="mbar-wa" href={waLink()} target="_blank" rel="noopener" data-wa-track="alt-bar"><Icon name="wa" /><span>WhatsApp'tan yaz</span></a>
     <a class="mbar-tel" href={telLink} data-call-track="alt-bar"><Icon name="phone" /><span>Hemen ara</span></a>
   </nav>
-  {(metaPixelId || tiktokPixelId || ga4Id) && <Consent />}
-  <script is:inline define:vars={{ end: SITE.campaign.endsAt, metaPixelId, tiktokPixelId, ga4Id }}>
-    window.__ILUMA = { end: end, meta: metaPixelId, tt: tiktokPixelId, ga: ga4Id };
+  {anyTracking && <Consent />}
+  <script is:inline define:vars={{ end: SITE.campaign.endsAt, metaPixelId, tiktokPixelId, ga4Id, gtmId, ads }}>
+    window.__ILUMA = { end: end, meta: metaPixelId, tt: tiktokPixelId, ga: ga4Id, gtm: gtmId, aw: ads.id, awWa: ads.whatsappLabel, awTel: ads.phoneLabel };
   </script>
   <script>
     const cfg = (window as any).__ILUMA;
     const root = document.documentElement;
     // tema
-    document.querySelector('.theme')?.addEventListener('click', () => {
+    document.querySelectorAll('.theme, .theme-m').forEach((b) => b.addEventListener('click', () => {
       const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('tema', t); } catch {}
       root.dataset.theme = t;
       (window as any).__tema?.();
-    });
+    }));
     // geri sayım
     const end = new Date(cfg.end).getTime();
     const pad = (n: number) => String(n).padStart(2, '0');
@@ -184,16 +207,54 @@ const nav: [string, string][] = [
     // görünme
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 });
     document.querySelectorAll('.rv').forEach((e) => io.observe(e));
+    // yana kaydırmalı kartlar: nokta göstergesi
+    document.querySelectorAll<HTMLElement>('[data-swipe]').forEach((el) => {
+      const dots = el.nextElementSibling?.classList.contains('swipe-dots') ? [...el.nextElementSibling.children] : [];
+      if (!dots.length) return;
+      const upd = () => { const kids = [...el.children] as HTMLElement[]; const mid = el.scrollLeft + el.clientWidth / 2; let best = 0, bd = 1e9; kids.forEach((k, i) => { const d = Math.abs(k.offsetLeft - el.offsetLeft + k.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } }); dots.forEach((d, i) => d.classList.toggle('on', i === best)); };
+      el.addEventListener('scroll', upd, { passive: true }); upd();
+    });
     // menü
     const mb = document.querySelector<HTMLButtonElement>('.menu-btn');
     const nav = document.getElementById('nav');
-    mb?.addEventListener('click', () => { const o = nav!.classList.toggle('open'); mb.setAttribute('aria-expanded', String(o)); });
-    // ölçüm: yalnızca onaydan sonra yüklenir (KVKK)
+    const top = document.querySelector<HTMLElement>('.top');
+    const setMenu = (o: boolean) => {
+      if (o) root.style.setProperty('--navtop', Math.max(0, top!.getBoundingClientRect().bottom) + 'px');
+      nav!.classList.toggle('open', o); root.classList.toggle('menu-open', o);
+      mb!.setAttribute('aria-expanded', String(o)); mb!.setAttribute('aria-label', o ? 'Menüyü kapat' : 'Menüyü aç');
+    };
+    mb?.addEventListener('click', () => setMenu(!nav!.classList.contains('open')));
+    nav?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav?.classList.contains('open')) { setMenu(false); mb?.focus(); } });
+    matchMedia('(min-width:1081px)').addEventListener?.('change', (e) => { if (e.matches) setMenu(false); });
+    // ── Reklam kaynağı: UTM / gclid / fbclid oturum boyunca saklanır ──
     const w = window as any;
+    const KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'ttclid'];
+    let src: Record<string, string> = {};
+    try { src = JSON.parse(sessionStorage.getItem('kaynak') || '{}'); } catch {}
+    const qs = new URLSearchParams(location.search);
+    if (KEYS.some((k) => qs.get(k))) {
+      src = {}; KEYS.forEach((k) => { const v = qs.get(k); if (v) src[k] = v.slice(0, 80); });
+      try { sessionStorage.setItem('kaynak', JSON.stringify(src)); } catch {}
+    }
+    const srcName = src.utm_source || (src.gclid || src.gbraid || src.wbraid ? 'google' : src.fbclid ? 'meta' : src.ttclid ? 'tiktok' : '');
+    const refTag = srcName ? `(Ref: ${[srcName, src.utm_campaign].filter(Boolean).join(' / ')})` : '';
+
+    // ── Ölçüm: yalnızca onaydan sonra yüklenir (KVKK) ──
+    const addScript = (u: string) => { const s = document.createElement('script'); s.async = true; s.src = u; document.head.appendChild(s); };
     const load = () => {
       if (cfg.meta) { !function(f: any,b: any,e: any,v: any,n?: any,t?: any,s?: any){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); w.fbq('init', cfg.meta); w.fbq('track', 'PageView'); }
       if (cfg.tt) { !function(w: any,d: any,t: any){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=['page','track','identify','instances','debug','on','off','once','ready','alias','group','enableCookie','disableCookie'];ttq.setAndDefer=function(t: any,e: any){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e: any){var n='https://analytics.tiktok.com/i18n/pixel/events.js';ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=n;var o=d.createElement('script');o.type='text/javascript';o.async=!0;o.src=n+'?sdkid='+e+'&lib='+t;var a=d.getElementsByTagName('script')[0];a.parentNode.insertBefore(o,a)};ttq.load(cfg.tt);ttq.page()}(window,document,'ttq'); }
-      if (cfg.ga) { const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + cfg.ga; document.head.appendChild(s); w.dataLayer = w.dataLayer || []; w.gtag = function () { w.dataLayer.push(arguments); }; w.gtag('js', new Date()); w.gtag('config', cfg.ga); }
+      if (w.gtag && (cfg.ga || cfg.aw || cfg.gtm)) {
+        w.gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+        if (cfg.ga || cfg.aw) {
+          addScript('https://www.googletagmanager.com/gtag/js?id=' + (cfg.ga || cfg.aw));
+          w.gtag('js', new Date());
+          if (cfg.ga) w.gtag('config', cfg.ga);
+          if (cfg.aw) w.gtag('config', cfg.aw);
+        }
+        if (cfg.gtm) { w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); addScript('https://www.googletagmanager.com/gtm.js?id=' + cfg.gtm); }
+      }
     };
     const box = document.getElementById('consent');
     if (box) {
@@ -204,23 +265,27 @@ const nav: [string, string][] = [
         box.hidden = true; if (v === 'yes') load();
       }));
     }
+
+    // ── Dönüşüm olayları: her WhatsApp ve telefon tıklaması ──
+    const lead = (kind: 'whatsapp' | 'phone', label: string) => {
+      const name = kind === 'whatsapp' ? 'whatsapp_click' : 'phone_click';
+      const sendTo = cfg.aw && (kind === 'whatsapp' ? cfg.awWa : cfg.awTel);
+      w.dataLayer?.push({ event: name, lead_label: label, page_path: location.pathname, ...src });
+      w.fbq?.('track', 'Contact', { content_name: (kind === 'phone' ? 'ara-' : '') + label });
+      w.ttq?.track?.('Contact', { content_name: (kind === 'phone' ? 'ara-' : '') + label });
+      w.gtag?.('event', name, { label, link_url: location.pathname });
+      if (sendTo) w.gtag?.('event', 'conversion', { send_to: cfg.aw + '/' + sendTo });
+    };
     document.addEventListener('click', (ev) => {
-      const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="tel:"]');
+      const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="tel:"], a[href*="wa.me"]');
       if (!a) return;
-      const label = a.dataset.callTrack || 'telefon';
-      w.fbq?.('track', 'Contact', { content_name: 'ara-' + label });
-      w.ttq?.track?.('Contact', { content_name: 'ara-' + label });
-      w.gtag?.('event', 'phone_click', { label });
-    });
-    // her WhatsApp tıklaması "Contact" olayı
-    document.addEventListener('click', (ev) => {
-      const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="wa.me"]');
-      if (!a) return;
-      const label = a.dataset.waTrack || 'whatsapp';
-      w.fbq?.('track', 'Contact', { content_name: label });
-      w.ttq?.track?.('Contact', { content_name: label });
-      w.gtag?.('event', 'whatsapp_click', { label });
-    });
+      if (a.href.startsWith('tel:')) return lead('phone', a.dataset.callTrack || 'telefon');
+      if (refTag && !a.dataset.ref) {
+        const u = new URL(a.href); const t = u.searchParams.get('text') || '';
+        a.href = u.origin + u.pathname + '?text=' + encodeURIComponent((t + ' ' + refTag).trim()); a.dataset.ref = '1';
+      }
+      lead('whatsapp', a.dataset.waTrack || 'whatsapp');
+    }, true);
   </script>
 </body>
 </html>

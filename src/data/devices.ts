@@ -135,7 +135,7 @@ export const devices: Device[] = [
       'Salonunuz büyüdüğünde takas programıyla İLUMA-ICE cihazınızı İLUMA-PRO veya İLUMAX modelinde peşinat olarak değerlendirebilirsiniz.',
     ],
     seoTitle: 'İLUMA-ICE Buz Başlıklı Profesyonel Diode Lazer',
-    seoDescription: 'Salonlar için profesyonel buz başlıklı lazer epilasyon cihazı İLUMA-ICE: 7-8 seansta %90 dökülme, -25°C su soğutma, 10.4" ekran, 2000 W, cilt analiz kamerası, 2 yıl garanti. %40 indirim.',
+    seoDescription: 'Profesyonel buz başlıklı lazer epilasyon cihazı İLUMA-ICE: 7-8 seansta %90 dökülme, -25°C su soğutma, 2000 W, cilt analiz kamerası, 2 yıl garanti. %40 indirim.',
     faq: [
       ['Buz başlık ne demek?', 'Başlığın temas yüzeyi -25 dereceye kadar soğutulur; lazer atışı sırasında cilt korunur ve müşteri konforlu bir seans geçirir.'],
       ['İLUMA-ICE kaç seansta sonuç verir?', 'İLUMA-ICE ile 7-8 seans arasında %90 dökülme sağlanır.'],
