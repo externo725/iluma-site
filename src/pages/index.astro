@@ -5,6 +5,7 @@ import WaButton from '../components/WaButton.astro';
 import DeviceCard from '../components/DeviceCard.astro';
 import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
+import Stage3D from '../components/Stage3D.astro';
 import { SITE, telLink, waLink } from '../config';
 import { R } from '../lib/routes';
 import { abs, faqPage } from '../lib/schema';
@@ -29,7 +30,7 @@ const faqTop = faq.slice(0, 4);
       </div>
       <div class="hh-img">
         <ul class="hh-specs" aria-label="Öne çıkan özellikler"><li><b>2000 W</b>güç</li><li><b>-25°C</b>soğutma</li><li><b>2 yıl</b>garanti</li></ul>
-        <Image src={devices[0].image} alt="İLUMAX çift başlıklı lazer epilasyon cihazı" widths={[420, 640, 900]} sizes="(max-width:900px) 92vw, 46vw" format="webp" quality={80} loading="eager" fetchpriority="high" />
+        <Stage3D src={devices[0].image} alt="İLUMAX çift başlıklı lazer epilasyon cihazı" widths={[420, 640, 900]} sizes="(max-width:900px) 92vw, 46vw" label="İLUMAX · ÇİFT BAŞLIK" />
       </div>
     </div>
   </section>

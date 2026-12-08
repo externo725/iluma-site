@@ -712,3 +712,30 @@ html[data-theme=dark] img{color-scheme:normal}
   .chips{gap:6px}
 }
 .gift .chk li{color:#efe5d2}.gift .chk li::before{color:#d4ae66}.gift .chk li{border-color:rgba(236,210,154,.18)}
+
+/* ===================================================================
+   3B SAHNE (İLUMAX)
+   =================================================================== */
+.s3d{--tx:0;--ty:0;--sy:0;position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(120% 80% at 50% 100%,#0d1b2e 0%,#05070b 55%,#000 100%);perspective:1100px;isolation:isolate}
+.s3d-glow{position:absolute;left:50%;top:46%;width:80%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(70,150,255,.32),rgba(212,174,102,.10) 45%,transparent 70%);filter:blur(10px);animation:s3dPulse 5s ease-in-out infinite;z-index:2;mix-blend-mode:screen;pointer-events:none}
+.s3d-floor{position:absolute;left:50%;top:90%;width:92%;aspect-ratio:1;transform:translate(-50%,-50%) rotateX(78deg);transform-style:preserve-3d;z-index:2;pointer-events:none;mix-blend-mode:screen}
+.s3d-floor i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(90,170,255,.55);box-shadow:0 0 24px rgba(70,150,255,.6),inset 0 0 24px rgba(70,150,255,.35)}
+.s3d-floor i:last-child{inset:14%;border-color:transparent;background:conic-gradient(from 0deg,transparent 0 70%,rgba(120,190,255,.9) 85%,transparent 100%);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%,#000 68%,transparent 69%);mask:radial-gradient(circle,transparent 62%,#000 63%,#000 68%,transparent 69%);box-shadow:none;animation:s3dSpin 6s linear infinite}
+.s3d-tilt{position:absolute;inset:0;z-index:1;transform-style:preserve-3d;transform:rotateY(calc(var(--tx) * 18deg + var(--sy) * -10deg)) rotateX(calc(var(--ty) * -10deg));transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.s3d-obj{position:absolute;inset:0;transform-style:preserve-3d;animation:s3dSway 9s ease-in-out infinite;will-change:transform}
+.s3d-obj img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(85% 78% at 50% 52%,#000 58%,transparent 100%);mask-image:radial-gradient(85% 78% at 50% 52%,#000 58%,transparent 100%)}
+.s3d-sheen{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 48%,transparent 60%);background-size:250% 100%;animation:s3dSheen 6s ease-in-out 1.5s infinite;mix-blend-mode:screen;pointer-events:none}
+.s3d-label{position:absolute;z-index:2;left:50%;top:14px;transform:translateX(-50%);font:700 11px/1 Manrope,system-ui,sans-serif;letter-spacing:.22em;color:rgba(180,215,255,.85);background:rgba(10,20,35,.55);border:1px solid rgba(120,180,255,.3);padding:7px 12px;border-radius:99px;backdrop-filter:blur(6px);white-space:nowrap}
+.s3d>.badge{z-index:3}
+@keyframes s3dSway{0%,100%{transform:rotateY(-16deg) translateY(0) scale(1.04)}50%{transform:rotateY(16deg) translateY(-10px) scale(1.08)}}
+@keyframes s3dSpin{to{transform:rotate(360deg)}}
+@keyframes s3dPulse{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.95)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+@keyframes s3dSheen{0%,60%{background-position:150% 0}100%{background-position:-60% 0}}
+.hh-img:has(.s3d) img{animation:none}
+.hh-img:has(.s3d),.detail .ph:has(.s3d){background:#000}
+.hh-img .hh-specs{z-index:3}
+@media(max-width:760px){
+  .hh-img:has(.s3d){aspect-ratio:4/4.6!important}
+  .detail .ph:has(.s3d){height:min(64vh,500px)!important}
+}
+@media(prefers-reduced-motion:reduce){.s3d-obj,.s3d-glow,.s3d-floor i,.s3d-sheen{animation:none!important}.s3d-tilt{transform:none}}
