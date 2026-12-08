@@ -690,3 +690,25 @@ html[data-theme=dark] img{color-scheme:normal}
 .foot-copy{display:none}
 @media(max-width:760px){.foot-long{display:none}.foot-copy{display:block;margin-top:16px;font-size:12.5px;color:var(--mut)}}
 .contact-box small,.contact-big small{white-space:nowrap}
+
+/* ===== Mobil denge düzeltmeleri v4 ===== */
+.aside .btn{display:inline-flex;width:100%;padding:0 18px;justify-content:center}
+.btn{justify-content:center;text-align:center;line-height:1.25}
+.calc .btn,#crb{width:100%;min-height:52px;padding:10px 16px}
+@media(max-width:760px){
+  .btn{white-space:normal;padding-inline:16px}
+  .hh-specs{gap:6px;left:10px;right:10px;bottom:10px}
+  .hh-specs li{padding:7px 8px;min-width:0}
+}
+@media(max-width:400px){
+  .cb-wa small::after{content:"";padding:0;width:8px;height:8px;background:#b7ffcf;border-radius:50%;box-shadow:0 0 0 3px rgba(0,0,0,.15)}
+}
+.calc input[type=range]{width:100%;max-width:100%;margin-inline:0}
+@media(max-width:760px){
+  main .btn{width:100%}
+  .cards a{padding:18px!important}
+  .cards a p,.cards a span,.cards small{font-size:14px!important;line-height:1.5}
+  .cd{gap:8px}.cd div{flex:1;min-width:0}
+  .chips{gap:6px}
+}
+.gift .chk li{color:#efe5d2}.gift .chk li::before{color:#d4ae66}.gift .chk li{border-color:rgba(236,210,154,.18)}

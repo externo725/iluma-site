@@ -142,7 +142,7 @@ export const posts: Post[] = [
 <p>Bir müşteri tam sonuç için cihaza göre 5-8 seans gelir. Bu da her yeni müşterinin aylarca salonunuza uğraması ve diğer hizmetlerinizi de denemesi demektir.</p>
 <h2>Başlangıç için ne gerekir?</h2>
 <ul><li>Belgeli bir diode lazer cihazı</li><li>Sedye, etejer ve estetisyen koltuğu</li><li>Eğitimli bir uygulayıcı</li><li>Hızlı ulaşabileceğiniz teknik servis</li></ul>
-<p>Yıl sonu kampanyamızda her cihazla birlikte sedye, etejer, estetisyen koltuğu ve hydra facial hediye ediyoruz. Yani salonunuzun temel ekipmanı tek seferde tamamlanıyor.</p>
+<p>Yıl sonu kampanyamızda her cihazla birlikte sedye, etejer ve estetisyen koltuğu hediye ediyoruz. Yani salonunuzun temel ekipmanı tek seferde tamamlanıyor.</p>
 <h2>Kurulum ve servis</h2>
 <p>Adana'daki merkezimizden Hatay'ın tüm ilçelerine kurulum yapıyor ve teknik servis veriyoruz.</p>`,
   },

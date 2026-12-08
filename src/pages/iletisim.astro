@@ -34,8 +34,8 @@ const quick: [string, string][] = [
       <p class="lead">Konuyu seçin, WhatsApp mesajınız hazır açılsın.</p>
       <div class="quick">{quick.map(([t, h]) => <a href={h} target="_blank" rel="noopener" data-wa-track={`iletisim-${t}`}><Icon name="wa" />{t}</a>)}</div>
       <div class="contact-grid">
-        <a href={SITE.social.instagram} target="_blank" rel="noopener"><Icon name="ig" /><b>Instagram</b><span>@ilumamedical</span></a>
-        <a href={SITE.social.instagramService} target="_blank" rel="noopener"><Icon name="ig" /><b>Teknik servis</b><span>@ilumateknikservis</span></a>
+        <a href={SITE.social.instagram} target="_blank" rel="noopener"><Icon name="ig" /><b>Instagram</b></a>
+        <a href={SITE.social.instagramService} target="_blank" rel="noopener"><Icon name="ig" /><b>Teknik servis</b><span>Instagram</span></a>
         <a href={SITE.social.tiktok} target="_blank" rel="noopener"><Icon name="tt" /><b>TikTok</b><span>Kurulum ve atış videoları</span></a>
         <a href={`mailto:${SITE.email}`}><Icon name="mail" /><b>E-posta</b><span>{SITE.email}</span></a>
         <div><Icon name="clock" /><b>Çalışma saatleri</b><span>{SITE.hours}</span></div>
