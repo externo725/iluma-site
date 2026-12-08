@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import WaButton from '../../components/WaButton.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import { SITE } from '../../config';
+import { R } from '../../lib/routes';
+import { abs, ORG_ID, breadcrumb, faqPage } from '../../lib/schema';
+import { services } from '../../data/content';
+import { serviceItems } from '../../data/services';
+import { cities } from '../../data/cities';
+
+const crumbs: [string, string][] = [['Ana sayfa', R.home], ['Teknik servis', R.service]];
+const svc = { '@context': 'https://schema.org', '@type': 'Service', '@id': abs(R.service) + '#hizmet', name: 'Lazer epilasyon cihazı teknik servis', serviceType: 'Lazer epilasyon cihazı tamiri ve bakımı', provider: { '@id': ORG_ID }, areaServed: { '@type': 'Country', name: 'Türkiye' }, hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Servis hizmetleri', itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s } })) } };
+const faq: [string, string][] = [
+  ['Başka marka cihazlara servis veriyor musunuz?', 'Evet. Farklı marka diode lazer epilasyon cihazlarına da bakım, onarım ve parça değişimi yapıyoruz.'],
+  ['Servis ne kadar sürede gelir?', '7/24 destek hattımızdan önce uzaktan ön değerlendirme yapıyor, ardından en kısa sürede müdahale ediyoruz.'],
+  ['Servis ücretini taksitle ödeyebilir miyim?', 'Her işlemde kredi kartına 2 taksit, vade farksız.'],
+];
+---
+<Base title="Lazer Epilasyon Cihazı Teknik Servis ve Tamiri" description="Diode lazer epilasyon cihazı tamiri: bar değişimi, başlık ve kristal, soğutma, anakart ve power. 7/24 destek. Adana merkezli, Türkiye geneli destek." schema={[breadcrumb(crumbs), svc, faqPage(faq)]}>
+  <section class="band page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">Teknik servis</span>
+      <h1>Lazer cihazınız <i>hiç durmasın</i></h1>
+      <p class="lead" style="margin:18px 0 26px">Uzman kadro, orijinal yedek parça ve 7/24 destek. Her işlemde kredi kartına 2 taksit, vade farksız.</p>
+      <WaButton text="Merhaba, lazer cihazım için teknik servis desteği istiyorum." label="Servis talebi oluştur" variant="wa" />
+    </div>
+  </section>
+  <section class="band" style="padding-top:0"><div class="wrap cards">
+    {serviceItems.map((s) => <a href={R.serviceItem(s.slug)}><h3>{s.title}</h3><small>{s.description}</small></a>)}
+  </div></section>
+  <section class="band alt"><div class="wrap"><h2>Verdiğimiz tüm servis hizmetleri</h2><ul class="chk cols" style="margin-top:24px">{services.map((s) => <li>{s}</li>)}</ul>
+    <p class="note" style="margin-top:20px">Teknik servis Instagram hesabı: <a href={SITE.social.instagramService} target="_blank" rel="noopener" style="color:var(--gold2)">@ilumateknikservis</a></p></div></section>
+  <section class="band"><div class="wrap" style="max-width:900px"><h2>Servis hakkında</h2><Faq items={faq} /></div></section>
+  <CtaBand title="Servis için hemen yazın" />
+</Base>

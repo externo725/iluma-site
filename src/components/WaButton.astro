@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+import { waLink } from '../config';
+interface Props { device?: string; text?: string; label?: string; variant?: string; class?: string }
+const { device, text, label = "Fiyat için WhatsApp'tan yazın", variant = '', class: cls = '' } = Astro.props;
+const href = text ? waLink(text, true) : waLink(device);
+---
+<a class={`btn ${variant} ${cls}`} href={href} target="_blank" rel="noopener" data-wa-track={device || 'genel'}><Icon name="wa" />{label}</a>

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { R } from '../lib/routes';
+import { devices } from '../data/devices';
+---
+<Base title="Sayfa bulunamadı" description="Aradığınız sayfa bulunamadı." noindex>
+  <section class="band page-hero" style="text-align:center;min-height:50vh"><div class="wrap"><h1>Sayfa <i>bulunamadı</i></h1><p class="lead" style="margin:18px auto 28px">Aradığınız sayfa taşınmış olabilir. Şunlara göz atın:</p>
+    <div class="chips" style="justify-content:center">{devices.map((d) => <a href={R.device(d.slug)}>{d.name}</a>)}<a href={R.campaign}>Kampanya</a><a href={R.service}>Teknik servis</a></div>
+    <p style="margin-top:28px"><a class="btn" href={R.home}>Ana sayfaya dön</a></p></div></section>
+</Base>

@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import WaButton from '../components/WaButton.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { R } from '../lib/routes';
+import { breadcrumb, faqPage } from '../lib/schema';
+
+const crumbs: [string, string][] = [['Ana sayfa', R.home], ['İkinci el ve takas', R.secondHand]];
+const items: [string, string][] = [
+  ['Hangi markaları takasa alıyorsunuz?', 'Farklı marka ve modellerdeki diode lazer epilasyon cihazlarını değerlendiriyoruz. Fotoğraf ve model bilgisini gönderin, size dönüş yapalım.'],
+  ['Takas değeri nasıl belirleniyor?', 'Cihazın modeli, yaşı, atış sayısı ve genel durumu değerlendirilerek belirlenir.'],
+  ['İkinci el lazer epilasyon cihazı da satıyor musunuz?', 'Evet. Bakımı yapılmış, test edilmiş ve bütçeye uygun ikinci el cihaz seçeneklerimiz de mevcut. Güncel stok için WhatsApp\'tan yazın.'],
+  ['İkinci el cihaz almak mantıklı mı?', 'Bakımı yapılmış ve servisi arkasında olan bir ikinci el cihaz, yeni açılan salonlar için iyi bir başlangıçtır. Garantisiz ve servissiz cihazlardan uzak durun.'],
+];
+---
+<Base title="İkinci El Lazer Epilasyon Cihazı ve Takas" description="İkinci el lazer epilasyon cihazı alım satımı ve takas: eski cihazınızın değerini sıfır İLUMA cihazında fiyattan düşüyoruz. Bakımlı ikinci el cihaz seçenekleri, Türkiye geneli." schema={[breadcrumb(crumbs), faqPage(items)]}>
+  <section class="band page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">İkinci el ve takas</span>
+      <h1>Eski cihazınızı getirin, <i>yenisini götürün</i></h1>
+      <p class="lead" style="margin:18px 0 26px">İkinci el lazer cihazınızı alıyor, değerini sıfır İLUMA cihazında fiyattan düşüyoruz. Bütçeye uygun, bakımı yapılmış ikinci el cihaz seçeneklerimiz de var.</p>
+      <WaButton text="Merhaba, elimdeki lazer cihazını takas etmek istiyorum. Takas değerini öğrenebilir miyim?" label="Takas değerimi sor" variant="wa" />
+    </div>
+  </section>
+  <section class="band" style="padding-top:0"><div class="wrap steps">
+    <div><b>1. Fotoğraf gönderin</b><p>Cihazınızın fotoğrafını, modelini ve yaklaşık atış sayısını WhatsApp'tan iletin.</p></div>
+    <div><b>2. Teklif alın</b><p>Takas değerini ve yeni cihazın indirimli fiyatını bildirelim.</p></div>
+    <div><b>3. Kurulum</b><p>Yeni cihazınız kurulur, eski cihaz teslim alınır, eğitim verilir.</p></div>
+  </div></section>
+  <section class="band alt"><div class="wrap split">
+    <div class="prose">
+      <h2>İkinci el cihaz alırken nelere bakmalı?</h2>
+      <ul><li>Bar ve başlığın kalan ömrü, atış sayısı</li><li>Soğutma sisteminin durumu ve su tesisatı</li><li>Kristalde çatlak ya da çizik olup olmadığı</li><li>Arkasında teknik servis ve yedek parça desteği olup olmadığı</li></ul>
+      <p>Satın almadan önce cihazı bize gönderin, <a href={R.service}>teknik ekibimiz</a> kontrol etsin. Ayrıntılar için <a href={R.post('lazer-epilasyon-cihazi-alirken-dikkat-edilmesi-gerekenler')}>cihaz alırken dikkat edilmesi gerekenler</a> yazımıza bakın.</p>
+    </div>
+    <aside class="aside"><h3>Sıfır cihaz mı düşünüyorsunuz?</h3><p>Takas değeri, yıl sonu indiriminden ayrıca düşülür.</p><a class="btn ghost" href={R.campaign} style="margin-top:12px">Kampanyayı gör</a></aside>
+  </div></section>
+  <section class="band"><div class="wrap" style="max-width:900px"><h2>Takas ve ikinci el hakkında</h2><Faq items={items} /></div></section>
+  <CtaBand />
+</Base>

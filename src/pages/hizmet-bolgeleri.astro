@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../config';
+import { R } from '../lib/routes';
+import { abs, ORG_ID, breadcrumb, faqPage } from '../lib/schema';
+import { cities } from '../data/cities';
+import { regions } from '../data/regions';
+
+const crumbs: [string, string][] = [['Ana sayfa', R.home], ['Hizmet bölgeleri', R.areas]];
+const svc = { '@context': 'https://schema.org', '@type': 'Service', name: 'Türkiye geneli lazer epilasyon cihazı satışı', url: abs(R.areas), provider: { '@id': ORG_ID }, areaServed: { '@type': 'Country', name: 'Türkiye' } };
+const faq: [string, string][] = [
+  ['Hangi illere satış yapıyorsunuz?', 'Türkiye geneline lazer epilasyon cihazı satışı, teslimat, kurulum ve uygulayıcı eğitimi yapıyoruz. Bugün 73 ilde güzellik merkezleri İLUMA kullanıyor.'],
+  ['Merkeziniz nerede?', `Merkezimiz ${SITE.address.district} / ${SITE.address.city}. Diğer illerde ofisimiz yok; satış, kurulum ve servisi merkezimizden planlıyoruz.`],
+  ['Servis nasıl veriliyor?', '7/24 destek hattımızdan önce uzaktan ön değerlendirme yapıyor, ardından en kısa sürede müdahale ediyoruz.'],
+];
+---
+<Base title="Lazer Epilasyon Cihazı Satışı: Türkiye Geneli, 7 Bölge" description="Türkiye geneline lazer epilasyon cihazı satışı, teslimat, kurulum ve teknik servis. 7 bölge ve büyük şehir sayfaları: İstanbul, Ankara, İzmir, Bursa, Antalya ve daha fazlası." schema={[breadcrumb(crumbs), svc, faqPage(faq)]}>
+  <section class="band page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">Türkiye geneli</span>
+      <h1>Lazer epilasyon cihazı satışı: <i>Türkiye geneli</i></h1>
+      <p class="lead">{SITE.address.district} / {SITE.address.city} merkezimizden Türkiye geneline cihaz satışı, teslimat, kurulum, uygulayıcı eğitimi ve teknik servis sağlıyoruz. 73 ilde güzellik merkezleri İLUMA kullanıyor. Bölgenizi ya da ilinizi seçin.</p>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <h2>7 bölge, 81 il</h2>
+    <div class="cards" style="margin-top:20px">{regions.map((r) => <a href={R.region(r.slug)}><h3>{r.name}</h3><small>{r.provinces.length} il · {r.provinces.slice(0, 4).join(', ')}…</small></a>)}</div>
+    <h2 style="margin-top:50px">Şehir sayfaları</h2>
+    <div class="chips">{cities.map((c) => <a href={R.city(c.slug)}>{c.city} lazer epilasyon cihazı</a>)}</div>
+  </div></section>
+  <section class="band alt"><div class="wrap" style="max-width:900px"><h2>Sık sorulanlar</h2><Faq items={faq} /></div></section>
+  <CtaBand />
+</Base>

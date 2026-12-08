@@ -1,0 +1,200 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import Consent from '../components/Consent.astro';
+import { SITE, waLink, telLink } from '../config';
+import { R } from '../lib/routes';
+import { ORG_ID, SITE_ID, abs } from '../lib/schema';
+import { devices } from '../data/devices';
+import { cities } from '../data/cities';
+import { regions } from '../data/regions';
+import { serviceItems } from '../data/services';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  ogType?: 'website' | 'article' | 'product';
+  schema?: object[];
+  noindex?: boolean;
+  preload?: string;
+}
+const { title, description, image = '/og.jpg', ogType = 'website', schema = [], noindex = false, preload } = Astro.props;
+const cleanPath = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1');
+const canonical = abs(cleanPath);
+const fullTitle = title.includes('İLUMA') || title.length > 50 ? title : `${title} | İLUMA`;
+const { metaPixelId, tiktokPixelId, ga4Id } = SITE.analytics;
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['Organization', 'Store'],
+      '@id': ORG_ID,
+      name: SITE.name,
+      alternateName: 'İLUMA Medikal',
+      slogan: SITE.slogan,
+      url: SITE.url,
+      logo: abs('/icon-512.png'),
+      image: abs('/og.jpg'),
+      telephone: `+${SITE.whatsapp}`,
+      email: SITE.email,
+      priceRange: 'Teklif ile',
+      address: { '@type': 'PostalAddress', streetAddress: SITE.address.street, addressLocality: SITE.address.district, addressRegion: SITE.address.city, addressCountry: SITE.address.country },
+      areaServed: { '@type': 'Country', name: 'Türkiye' },
+      openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' },
+      contactPoint: { '@type': 'ContactPoint', telephone: `+${SITE.whatsapp}`, contactType: 'sales', availableLanguage: 'Turkish' },
+      sameAs: [SITE.social.instagram, SITE.social.instagramService, SITE.social.tiktok],
+    },
+    { '@type': 'WebSite', '@id': SITE_ID, url: SITE.url, name: SITE.name, inLanguage: 'tr-TR', publisher: { '@id': ORG_ID } },
+  ],
+};
+const nav: [string, string][] = [
+  [R.devices, 'Cihazlar'], [R.prices, 'Fiyatlar'], [R.campaign, 'Kampanya'], [R.secondHand, 'İkinci el'],
+  [R.service, 'Teknik servis'], [R.areas, 'Bölgeler'], [R.guide, 'Rehber'], [R.contact, 'İletişim'],
+];
+---
+<!DOCTYPE html>
+<html lang="tr" class="no-js" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script is:inline>
+    (function(){var d=document.documentElement;d.classList.remove('no-js');var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='dark')t='light';d.dataset.theme=t})();
+  </script>
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+  
+  <meta name="theme-color" content="#faf7f0" />
+  <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
+  <meta property="og:type" content={ogType === 'product' ? 'product' : ogType} />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={abs(image)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={abs(image)} />
+  <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+  {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+</head>
+<body>
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+  {SITE.campaign.active && <a class="strip campaign-only" href={R.campaign}>{SITE.campaign.label} <b>tüm cihazlarda %{SITE.campaign.discount} indirim</b><span class="strip-more"> · Peşinatsız 12 ay vade farksız taksit · Türkiye geneli teslimat · Her cihaza hediye salon paketi</span> <span class="cd-mini" aria-hidden="true">· <span data-cd="d">--</span> gün kaldı</span></a>}
+  <header class="top">
+    <a class="logo" href={R.home} aria-label="İLUMA Medical Technologies ana sayfa">
+      <img class="on-light" src="/logo-dark.png" alt="İLUMA Medical Technologies" width="492" height="200" />
+      <img class="on-dark" src="/logo-light.png" alt="" width="492" height="200" />
+    </a>
+    <nav class="nav" id="nav" aria-label="Ana menü">
+      {nav.map(([href, label]) => <a href={href} aria-current={cleanPath === href || cleanPath.startsWith(href + '/') ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <button class="icon-btn theme" type="button" aria-label="Açık ve karanlık tema arasında geç"><Icon name="sun" /><Icon name="moon" /></button>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü"><Icon name="menu" /></button>
+    <a class="icon-btn hdr-ig" href={SITE.social.instagram} target="_blank" rel="noopener" aria-label={`Instagram: @${SITE.social.instagram.split('/').filter(Boolean).pop()}`}><Icon name="ig" /></a>
+    <a class="hdr-tel" href={telLink} data-call-track="ust-menu"><Icon name="phone" /><span><small>Hemen arayın</small>{SITE.phoneDisplay}</span></a>
+    <a class="btn wa hdr-wa" href={waLink()} target="_blank" rel="noopener" data-wa-track="ust-menu"><Icon name="wa" /><span>WhatsApp</span></a>
+    <a class="icon-btn hdr-call" href={telLink} aria-label={`Ara: ${SITE.phoneDisplay}`} data-call-track="ust-menu-mobil"><Icon name="phone" /></a>
+  </header>
+  <main id="icerik"><slot /></main>
+  <footer class="foot"><div class="foot-in">
+    <div>
+      <a class="logo" href={R.home}><img class="on-light" src="/logo-dark.png" alt="İLUMA Medical Technologies" width="492" height="200" loading="lazy" /><img class="on-dark" src="/logo-light.png" alt="" width="492" height="200" loading="lazy" /></a>
+      <p style="margin-top:14px">{SITE.slogan} Güzellik merkezleri için lazer epilasyon cihazları, kurulum, eğitim ve teknik servis. Adana merkezli; Türkiye geneline satış, teslimat ve kurulum.</p>
+      <div class="icons">
+        <a href={SITE.social.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="ig" /></a>
+        <a href={SITE.social.tiktok} target="_blank" rel="noopener" aria-label="TikTok"><Icon name="tt" /></a>
+        <a href={waLink()} target="_blank" rel="noopener" aria-label="WhatsApp" data-wa-track="alt-ikon"><Icon name="wa" /></a>
+      </div>
+    </div>
+    <div><h4>Cihazlar</h4>{devices.map((d) => <a href={R.device(d.slug)}>{d.name}</a>)}<a href={R.compare}>Karşılaştırma</a><a href={R.prices}>Cihaz fiyatları</a><a href={R.campaign}>Yıl sonu kampanyası</a><a href={R.secondHand}>İkinci el ve takas</a></div>
+    <div><h4>Teknik servis</h4><a href={R.service}>Tüm servis hizmetleri</a>{serviceItems.map((s) => <a href={R.serviceItem(s.slug)}>{s.title}</a>)}</div>
+    <div><h4>Bölgeler</h4><a href={R.areas}>Türkiye geneli</a>{regions.map((r) => <a href={R.region(r.slug)}>{r.name}</a>)}</div>
+    <div><h4>Şehirler</h4>{cities.slice(0, 10).map((c) => <a href={R.city(c.slug)}>{c.city}</a>)}</div>
+    <div><h4>İLUMA</h4>
+      <a href={R.about}>Hakkımızda</a><a href={R.guide}>Rehber</a><a href={R.faq}>Sık sorulanlar</a><a href={R.contact}>İletişim</a><a href={R.privacy}>Gizlilik ve KVKK</a>
+      <a href={telLink} data-call-track="alt-numara" style="margin-top:10px">Telefon: {SITE.phoneDisplay}</a><a href={waLink()} target="_blank" rel="noopener" data-wa-track="alt-numara">WhatsApp'tan yazın</a><span style="display:block;padding:3px 0">{SITE.hours} açığız</span>
+      <span style="display:block;padding:3px 0">{SITE.address.district} / {SITE.address.city}</span>
+      <span style="display:block;margin-top:12px;font-size:12px">© {new Date().getFullYear()} {SITE.name}</span>
+    </div>
+  </div></footer>
+  <a class="wa-float" href={waLink()} target="_blank" rel="noopener" aria-label="WhatsApp ile yazın" data-wa-track="yuzen-buton"><Icon name="wa" /><span>WhatsApp</span></a>
+  <nav class="mbar" aria-label="Hızlı iletişim">
+    <a class="mbar-wa" href={waLink()} target="_blank" rel="noopener" data-wa-track="alt-bar"><Icon name="wa" /><span>WhatsApp'tan yaz</span></a>
+    <a class="mbar-tel" href={telLink} data-call-track="alt-bar"><Icon name="phone" /><span>Hemen ara</span></a>
+  </nav>
+  {(metaPixelId || tiktokPixelId || ga4Id) && <Consent />}
+  <script is:inline define:vars={{ end: SITE.campaign.endsAt, metaPixelId, tiktokPixelId, ga4Id }}>
+    window.__ILUMA = { end: end, meta: metaPixelId, tt: tiktokPixelId, ga: ga4Id };
+  </script>
+  <script>
+    const cfg = (window as any).__ILUMA;
+    const root = document.documentElement;
+    // tema
+    document.querySelector('.theme')?.addEventListener('click', () => {
+      const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = t;
+      try { localStorage.setItem('tema', t); } catch {}
+    });
+    // geri sayım
+    const end = new Date(cfg.end).getTime();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const tick = () => {
+      const left = Math.floor((end - Date.now()) / 1000);
+      if (left <= 0) { root.classList.add('campaign-over'); return false; }
+      const v: Record<string, string> = { d: String(Math.floor(left / 86400)), h: pad(Math.floor((left % 86400) / 3600)), m: pad(Math.floor((left % 3600) / 60)), s: pad(left % 60) };
+      document.querySelectorAll<HTMLElement>('[data-cd]').forEach((e) => (e.textContent = v[e.dataset.cd!]));
+      return true;
+    };
+    if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); }
+    // görünme
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 });
+    document.querySelectorAll('.rv').forEach((e) => io.observe(e));
+    // menü
+    const mb = document.querySelector<HTMLButtonElement>('.menu-btn');
+    const nav = document.getElementById('nav');
+    mb?.addEventListener('click', () => { const o = nav!.classList.toggle('open'); mb.setAttribute('aria-expanded', String(o)); });
+    // ölçüm: yalnızca onaydan sonra yüklenir (KVKK)
+    const w = window as any;
+    const load = () => {
+      if (cfg.meta) { !function(f: any,b: any,e: any,v: any,n?: any,t?: any,s?: any){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); w.fbq('init', cfg.meta); w.fbq('track', 'PageView'); }
+      if (cfg.tt) { !function(w: any,d: any,t: any){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=['page','track','identify','instances','debug','on','off','once','ready','alias','group','enableCookie','disableCookie'];ttq.setAndDefer=function(t: any,e: any){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e: any){var n='https://analytics.tiktok.com/i18n/pixel/events.js';ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=n;var o=d.createElement('script');o.type='text/javascript';o.async=!0;o.src=n+'?sdkid='+e+'&lib='+t;var a=d.getElementsByTagName('script')[0];a.parentNode.insertBefore(o,a)};ttq.load(cfg.tt);ttq.page()}(window,document,'ttq'); }
+      if (cfg.ga) { const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + cfg.ga; document.head.appendChild(s); w.dataLayer = w.dataLayer || []; w.gtag = function () { w.dataLayer.push(arguments); }; w.gtag('js', new Date()); w.gtag('config', cfg.ga); }
+    };
+    const box = document.getElementById('consent');
+    if (box) {
+      let c: string | null = null; try { c = localStorage.getItem('cerez'); } catch {}
+      if (c === 'yes') load(); else if (!c) box.hidden = false;
+      box.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((b) => b.addEventListener('click', () => {
+        const v = b.dataset.consent!; try { localStorage.setItem('cerez', v); } catch {}
+        box.hidden = true; if (v === 'yes') load();
+      }));
+    }
+    document.addEventListener('click', (ev) => {
+      const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="tel:"]');
+      if (!a) return;
+      const label = a.dataset.callTrack || 'telefon';
+      w.fbq?.('track', 'Contact', { content_name: 'ara-' + label });
+      w.ttq?.track?.('Contact', { content_name: 'ara-' + label });
+      w.gtag?.('event', 'phone_click', { label });
+    });
+    // her WhatsApp tıklaması "Contact" olayı
+    document.addEventListener('click', (ev) => {
+      const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="wa.me"]');
+      if (!a) return;
+      const label = a.dataset.waTrack || 'whatsapp';
+      w.fbq?.('track', 'Contact', { content_name: label });
+      w.ttq?.track?.('Contact', { content_name: label });
+      w.gtag?.('event', 'whatsapp_click', { label });
+    });
+  </script>
+</body>
+</html>

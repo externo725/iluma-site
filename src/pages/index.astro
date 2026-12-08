@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import WaButton from '../components/WaButton.astro';
+import DeviceCard from '../components/DeviceCard.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, telLink, waLink } from '../config';
+import { R } from '../lib/routes';
+import { abs, faqPage } from '../lib/schema';
+import { devices } from '../data/devices';
+import { faq } from '../data/content';
+
+const c = SITE.campaign;
+const list = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'İLUMA lazer epilasyon cihazları', itemListElement: devices.map((d, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(R.device(d.slug)), name: d.name })) };
+const faqTop = faq.slice(0, 4);
+---
+<Base title="Profesyonel Lazer Epilasyon Cihazı: Türkiye Geneli Satış" description="Güzellik merkezleri için İLUMAX, İLUMA-PRO ve İLUMA-ICE diode lazer epilasyon cihazları. 73 ilde salonların tercihi, 2 yıl garanti, kurulum ve eğitim. Yıl sonu %40 indirim." schema={[list, faqPage(faqTop)]}>
+  <section class="home-hero">
+    <div class="wrap hh">
+      <div class="hh-text">
+        
+        <h1>Güzellik merkezleri için lazer epilasyon cihazı</h1>
+        <p class="sub">İLUMAX, İLUMA-PRO ve İLUMA-ICE. Orijinal İngiliz lambalı başlık, 2000 W güç, -25°C soğutma. Kurulum, eğitim ve servis bizden.</p>
+        <div class="ctas">
+          <WaButton label="WhatsApp'tan fiyat al" variant="wa" />
+          <a class="btn ghost" href={telLink} data-call-track="hero"><Icon name="phone" />{SITE.phoneDisplay}</a>
+        </div>
+      </div>
+      <div class="hh-img">
+        <Image src={devices[0].image} alt="İLUMAX çift başlıklı lazer epilasyon cihazı" widths={[420, 640, 900]} sizes="(max-width:900px) 92vw, 46vw" format="webp" quality={80} loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <section class="facts">
+    <div class="wrap facts-in">
+      <div><b>73 ilde</b><span>salonların tercihi</span></div>
+      <div><b>2 yıl</b><span>garanti</span></div>
+      <div><b>Kurulum</b><span>ve uygulayıcı eğitimi</span></div>
+      <div><b>12 ay</b><span>peşinatsız taksit</span></div>
+    </div>
+  </section>
+
+  <section class="band" id="cihazlar">
+    <div class="wrap">
+      <h2>Cihazlar</h2>
+      <p class="lead">Üç model de 2000 W güç, cilt analiz kamerası ve 2 yıl garantiyle gelir. Fark başlıkta.</p>
+      <div class="grid3">{devices.map((d) => <DeviceCard d={d} />)}</div>
+      <div class="help">
+        <a href={`${R.devices}#cihaz-testi`}><b>Hangisi bana uygun?</b><span>3 soruluk testle öğrenin →</span></a>
+        <a href={R.compare}><b>Yan yana karşılaştır</b><span>Başlık, seans, soğutma →</span></a>
+        <a href={`${R.prices}#kazanc`}><b>Kendini kaç ayda öder?</b><span>Kazanç hesaplayıcı →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap two">
+      <div>
+        <h2>Sık sorulanlar</h2>
+        <Faq items={faqTop} />
+        <p style="margin-top:16px"><a href={R.faq} class="lnk">Tüm sorular</a></p>
+      </div>
+      <div class="contact-box" id="iletisim">
+        <h2>Bize ulaşın</h2>
+        <p>{SITE.hours} açığız. En hızlı yanıt WhatsApp'tan.</p>
+        <a class="cb-wa" href={waLink()} target="_blank" rel="noopener" data-wa-track="ana-iletisim"><Icon name="wa" /><span><small>WhatsApp</small>{SITE.phoneDisplay}</span></a>
+        <a class="cb-tel" href={telLink} data-call-track="ana-iletisim"><Icon name="phone" /><span><small>Telefon</small>{SITE.phoneDisplay}</span></a>
+        <a class="cb-ig" href={SITE.social.instagram} target="_blank" rel="noopener"><Icon name="ig" /><span><small>Instagram</small>@{SITE.social.instagram.split('/').filter(Boolean).pop()}</span></a>
+        <ul class="more-links">
+          <li><a href={R.service}>Teknik servis</a></li>
+          <li><a href={R.secondHand}>İkinci el ve takas</a></li>
+          <li><a href={R.areas}>Hizmet bölgeleri</a></li>
+          <li><a href={R.guide}>Rehber</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

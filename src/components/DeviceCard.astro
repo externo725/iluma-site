@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import WaButton from './WaButton.astro';
+import { SITE } from '../config';
+import { R } from '../lib/routes';
+import type { Device } from '../data/devices';
+import { dan } from '../lib/tr';
+interface Props { d: Device; eager?: boolean; city?: string }
+const { d, eager = false, city } = Astro.props;
+const text = city ? `Merhaba, ${dan(city)} yazıyorum. ${d.name} cihazının %${SITE.campaign.discount} indirimli fiyatını öğrenmek istiyorum.` : undefined;
+---
+<article class="prod rv">
+  {SITE.campaign.active && <span class="badge campaign-only">%{SITE.campaign.discount} indirim</span>}
+  <a class="ph" href={R.device(d.slug)} tabindex="-1" aria-hidden="true">
+    <Image src={d.image} alt="" widths={[360, 540, 760]} sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 380px" loading={eager ? 'eager' : 'lazy'} format="webp" quality={78} />
+  </a>
+  <div class="bd">
+    <h3><a href={R.device(d.slug)}>{d.name}</a></h3>
+    <div class="tl">{d.type}</div>
+    <ul>{d.bullets.map((b) => <li>{b}</li>)}</ul>
+    <div class="acts">
+      <WaButton device={d.name} text={text} />
+      <a class="more" href={R.device(d.slug)}>{d.name} teknik özellikleri →</a>
+    </div>
+  </div>
+</article>

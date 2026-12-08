@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../config';
+import { R } from '../lib/routes';
+import { abs, ORG_ID, breadcrumb } from '../lib/schema';
+import { reasons } from '../data/content';
+const crumbs: [string, string][] = [['Ana sayfa', R.home], ['Hakkımızda', R.about]];
+const page = { '@context': 'https://schema.org', '@type': 'AboutPage', url: abs(R.about), about: { '@id': ORG_ID } };
+---
+<Base title="Hakkımızda: İLUMA Medical Technologies" description="İLUMA Medical Technologies: güzellik merkezleri için lazer epilasyon cihazı, kurulum, eğitim ve teknik servis. Adana merkezli, Türkiye geneline satış ve kurulum." schema={[breadcrumb(crumbs), page]}>
+  <section class="band page-hero"><div class="wrap"><Breadcrumbs items={crumbs} /><span class="eyebrow">Hakkımızda</span><h1>{SITE.slogan.replace(', gücünü koru.', ',')} <i>gücünü koru.</i></h1>
+    <p class="lead" style="margin-top:18px">İLUMA Medical Technologies, güzellik merkezlerine lazer epilasyon cihazı sağlayan ve satıştan sonra da cihazın arkasında duran bir teknoloji firmasıdır. {SITE.address.district} / {SITE.address.city} merkezimizden Türkiye geneline hizmet veriyoruz.</p></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap split">
+    <div class="prose">
+      <h2>Ne yapıyoruz?</h2>
+      <p>Salonunuza en uygun <a href={R.devices}>lazer epilasyon cihazını</a> seçmenize yardım ediyor, cihazı kuruyor, uygulayıcılarınızı eğitiyor ve <a href={R.service}>teknik servisle</a> cihazınızın hiç durmamasını sağlıyoruz.</p>
+      <h2>Neden bizi seçiyorlar?</h2>
+      <ul>{reasons.slice(0, 6).map(([t, p]) => <li><b>{t}:</b> {p}</li>)}</ul>
+    </div>
+    <aside class="aside"><h3>Bize ulaşın</h3><p>{SITE.phoneDisplay}<br />{SITE.address.street}<br />{SITE.address.district} / {SITE.address.city}</p><a class="btn ghost" href={R.contact} style="margin-top:12px">İletişim</a></aside>
+  </div></section>
+  <CtaBand />
+</Base>

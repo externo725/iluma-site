@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import WaButton from '../components/WaButton.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { R } from '../lib/routes';
+import { breadcrumb, faqPage } from '../lib/schema';
+import { devices } from '../data/devices';
+
+const crumbs: [string, string][] = [['Ana sayfa', R.home], ['Cihaz karşılaştırma', R.compare]];
+const rows: [string, (d: (typeof devices)[number]) => string][] = [
+  ['Tip', (d) => d.type], ['Başlık', (d) => d.head], ['Sonuç', (d) => d.sessions], ['Soğutma', (d) => d.cooling],
+  ['Ekran', (d) => d.screen], ['Yedek başlık', (d) => d.spare], ['Kimler için', (d) => d.best],
+  ['Güç', () => '2000 W, 22.000 µF'], ['Cilt analiz kamerası', () => 'Var'], ['Garanti', () => '2 yıl'], ['Taksit', () => '12 ay, peşinatsız'],
+];
+const faq: [string, string][] = [
+  ['Buz başlık mı soğuk hava başlığı mı?', 'Soğuk hava başlığı geniş bölgelerde hız ve 5-6 seansta sonuç sunar. Buz başlık temas soğutmasıyla hassas ciltlerde konfor sağlar. İkisini birden isteyenler için İLUMAX iki başlığı tek cihazda birleştirir.'],
+  ['Üç model arasında güç farkı var mı?', 'Hayır. Üç model de 2000 watt power ve 22.000 mikrofarad kapasitörle çalışır. Fark başlık tipinde, soğutmada ve ekran boyutundadır.'],
+];
+---
+<Base title="Lazer Epilasyon Cihazı Karşılaştırma: Hangisi Size Uygun?" description="İLUMAX, İLUMA-PRO ve İLUMA-ICE lazer epilasyon cihazlarını başlık, seans sayısı, soğutma, ekran ve kullanım alanına göre yan yana karşılaştırın." schema={[breadcrumb(crumbs), faqPage(faq)]}>
+  <section class="band page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">Karşılaştırma</span>
+      <h1>Hangi İLUMA cihazı size uygun?</h1>
+      <p class="lead">Üç modelin farkları tek tabloda. Fiyatlar salonunuza özel; her sütundaki butonla WhatsApp'tan sorun.</p>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0">
+    <div class="wrap scroll">
+      <table class="cmp">
+        <thead><tr><th scope="col">Özellik</th>{devices.map((d) => <th scope="col"><a href={R.device(d.slug)}>{d.name}</a></th>)}</tr></thead>
+        <tbody>
+          {rows.map(([k, f]) => <tr><th scope="row">{k}</th>{devices.map((d) => <td>{f(d)}</td>)}</tr>)}
+          <tr><th scope="row">Fiyat</th>{devices.map((d) => <td><WaButton device={d.name} label="WhatsApp'tan sor" /></td>)}</tr>
+        </tbody>
+      </table>
+      <div class="cmp-cards">
+        {devices.map((d) => <article><h3><a href={R.device(d.slug)}>{d.name}</a></h3><dl>{rows.map(([k, f]) => <><dt>{k}</dt><dd>{f(d)}</dd></>)}</dl><WaButton device={d.name} label="Fiyatı WhatsApp'tan sor" variant="wa" /></article>)}
+      </div>
+    </div>
+  </section>
+  <section class="band alt"><div class="wrap" style="max-width:900px"><h2>Sık sorulanlar</h2><Faq items={faq} /><p style="margin-top:18px"><a href={R.post('buz-baslik-mi-soguk-hava-basligi-mi')} style="color:var(--gold2)">Buz başlık mı, soğuk hava başlığı mı? Ayrıntılı rehber →</a></p></div></section>
+  <CtaBand />
+</Base>

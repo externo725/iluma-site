@@ -1,0 +1,15 @@
+---
+import Countdown from './Countdown.astro';
+import WaButton from './WaButton.astro';
+import { SITE } from '../config';
+import { R } from '../lib/routes';
+const { title = 'Fiyatınız bir mesaj uzağınızda', device } = Astro.props;
+---
+<section class="band cta">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <p class="lead" style="margin-inline:auto">{SITE.campaign.active ? `${SITE.campaign.label} tüm cihazlarda %${SITE.campaign.discount} indirim. ` : ''}WhatsApp'tan yazın, size özel teklifiniz dakikalar içinde gelsin.</p>
+    <Countdown label="" />
+    <div class="ctas"><WaButton device={device} label="WhatsApp'tan fiyat al" variant="wa" /><a class="btn ghost" href={R.compare}>Cihazları karşılaştır</a></div>
+  </div>
+</section>

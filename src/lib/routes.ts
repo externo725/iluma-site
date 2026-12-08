@@ -1,0 +1,21 @@
+// Tüm site adresleri tek yerde — bir adresi değiştirmek için yalnızca burayı düzenleyin.
+export const R = {
+  home: '/',
+  devices: '/lazer-epilasyon-cihazlari',
+  device: (slug: string) => `/lazer-epilasyon-cihazlari/${slug}`,
+  compare: '/lazer-epilasyon-cihazi-karsilastirma',
+  campaign: '/kampanya',
+  secondHand: '/ikinci-el-lazer-epilasyon-cihazi',
+  service: '/lazer-cihazi-teknik-servis',
+  serviceItem: (slug: string) => `/lazer-cihazi-teknik-servis/${slug}`,
+  areas: '/hizmet-bolgeleri',
+  region: (slug: string) => `/bolge/${slug}-lazer-epilasyon-cihazi`,
+  prices: '/lazer-epilasyon-cihazi-fiyatlari',
+  city: (slug: string) => `/${slug}`,
+  guide: '/rehber',
+  post: (slug: string) => `/rehber/${slug}`,
+  faq: '/sss',
+  about: '/hakkimizda',
+  contact: '/iletisim',
+  privacy: '/gizlilik-ve-kvkk',
+};

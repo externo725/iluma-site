@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, waLink, telLink } from '../config';
+import { R } from '../lib/routes';
+import { abs, ORG_ID, breadcrumb } from '../lib/schema';
+const mapQ = encodeURIComponent(`${SITE.address.street} ${SITE.address.district} ${SITE.address.city}`);
+const crumbs: [string, string][] = [['Ana sayfa', R.home], ['İletişim', R.contact]];
+const page = { '@context': 'https://schema.org', '@type': 'ContactPage', url: abs(R.contact), about: { '@id': ORG_ID } };
+const quick: [string, string][] = [
+  ['Fiyat / kampanya', waLink()],
+  ['Teknik servis', waLink('Merhaba, lazer cihazım için teknik servis desteği istiyorum.', true)],
+  ['Takas / ikinci el', waLink('Merhaba, elimdeki lazer cihazını takas etmek istiyorum.', true)],
+  ['Yerinde demo', waLink('Merhaba, salonumda cihaz demosu görmek istiyorum.', true)],
+];
+---
+<Base title="İletişim: WhatsApp, Telefon ve Sosyal Medya" description={`İLUMA iletişim: WhatsApp ve telefon ${SITE.phoneDisplay}, ${SITE.hours.toLowerCase()} açık. ${SITE.address.district} / ${SITE.address.city}; Hatay ve Çukurova'ya kurulum ve servis.`} schema={[breadcrumb(crumbs), page]}>
+  <section class="band page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">İletişim</span>
+      <h1>Bir mesaj ya da <i>bir arama</i> uzağınızdayız</h1>
+      <p class="lead" style="margin-top:16px">{SITE.hours} açığız. En hızlı yanıtı WhatsApp'tan veriyoruz; dakikalar içinde dönüş yapıyoruz.</p>
+      <div class="contact-big">
+        <a class="cb-wa" href={waLink()} target="_blank" rel="noopener" data-wa-track="iletisim-buyuk"><Icon name="wa" /><span><small>WhatsApp'tan yazın</small>{SITE.phoneDisplay}</span></a>
+        <a class="cb-tel" href={telLink} data-call-track="iletisim-buyuk"><Icon name="phone" /><span><small>Hemen arayın</small>{SITE.phoneDisplay}</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2 style="font-size:clamp(28px,3.4vw,40px)">Ne için yazıyorsunuz?</h2>
+      <p class="lead">Konuyu seçin, WhatsApp mesajınız hazır açılsın.</p>
+      <div class="quick">{quick.map(([t, h]) => <a href={h} target="_blank" rel="noopener" data-wa-track={`iletisim-${t}`}><Icon name="wa" />{t}</a>)}</div>
+      <div class="contact-grid">
+        <a href={SITE.social.instagram} target="_blank" rel="noopener"><Icon name="ig" /><b>Instagram</b><span>@ilumamedical</span></a>
+        <a href={SITE.social.instagramService} target="_blank" rel="noopener"><Icon name="ig" /><b>Teknik servis</b><span>@ilumateknikservis</span></a>
+        <a href={SITE.social.tiktok} target="_blank" rel="noopener"><Icon name="tt" /><b>TikTok</b><span>Kurulum ve atış videoları</span></a>
+        <a href={`mailto:${SITE.email}`}><Icon name="mail" /><b>E-posta</b><span>{SITE.email}</span></a>
+        <div><Icon name="clock" /><b>Çalışma saatleri</b><span>{SITE.hours}</span></div>
+        <a href={`https://www.google.com/maps/search/?api=1&query=${mapQ}`} target="_blank" rel="noopener"><Icon name="pin" /><b>Adres</b><span>{SITE.address.street}, {SITE.address.district} / {SITE.address.city}</span></a>
+      </div>
+      <p class="note" style="margin-top:22px">Türkiye'nin her yerine teslimat ve kurulum yapıyoruz. <a href={R.areas} style="color:var(--gold2)">Bölge sayfaları →</a></p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import WaButton from '../../components/WaButton.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import { R } from '../../lib/routes';
+import { abs, ORG_ID, breadcrumb, faqPage } from '../../lib/schema';
+import { serviceItems, type ServiceItem } from '../../data/services';
+import { cities } from '../../data/cities';
+
+export function getStaticPaths() {
+  return serviceItems.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: ServiceItem };
+const crumbs: [string, string][] = [['Ana sayfa', R.home], ['Teknik servis', R.service], [s.title, R.serviceItem(s.slug)]];
+const svc = { '@context': 'https://schema.org', '@type': 'Service', name: s.title, description: s.description, url: abs(R.serviceItem(s.slug)), serviceType: s.title, provider: { '@id': ORG_ID }, isRelatedTo: { '@id': abs(R.service) + '#hizmet' }, areaServed: { '@type': 'Country', name: 'Türkiye' } };
+const others = serviceItems.filter((x) => x.slug !== s.slug);
+---
+<Base title={s.title} description={s.description} schema={[breadcrumb(crumbs), svc, faqPage(s.faq)]}>
+  <section class="band page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">Teknik servis</span>
+      <h1>{s.h1}</h1>
+      <p class="lead" style="margin:18px 0 26px">{s.description}</p>
+      <WaButton text={`Merhaba, ${s.title.toLowerCase()} için bilgi almak istiyorum.`} label="Fotoğraf gönder, ön değerlendirme al" variant="wa" />
+    </div>
+  </section>
+  <section class="band" style="padding-top:0"><div class="wrap split">
+    <div class="prose">{s.body.map((p) => <p>{p}</p>)}<h2>Bu hizmette</h2><ul class="chk">{s.points.map((p) => <li>{p}</li>)}</ul></div>
+    <aside class="aside"><h3>Diğer servis hizmetleri</h3>{others.map((o) => <a href={R.serviceItem(o.slug)} style="display:block;padding:7px 0;color:var(--ink)">{o.title} →</a>)}<a href={R.service} style="display:block;padding:7px 0;color:var(--gold2)">Tüm servis hizmetleri →</a>
+      <h3 style="margin-top:22px">Servis bölgesi</h3><p>Türkiye geneli, 7/24 destek hattı.</p></aside>
+  </div></section>
+  <section class="band alt"><div class="wrap" style="max-width:900px"><h2>Sık sorulanlar</h2><Faq items={s.faq} /></div></section>
+  <CtaBand title="Servis için hemen yazın" />
+</Base>

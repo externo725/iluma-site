@@ -1,0 +1,11 @@
+---
+import { SITE } from '../config';
+// Gerçek Reels/TikTok bağlantıları belli olunca href'leri değiştirin.
+const items = [
+  { href: SITE.social.instagram, kind: 'Instagram Reels', title: 'Salon kurulumu' },
+  { href: SITE.social.tiktok, kind: 'TikTok', title: '-25°C soğutma testi' },
+  { href: SITE.social.instagramService, kind: 'Instagram · teknik servis', title: 'Bar değişimi' },
+  { href: SITE.social.tiktok, kind: 'TikTok', title: 'Cilt analiz kamerası' },
+];
+---
+<div class="social">{items.map((i) => <a class="rv" href={i.href} target="_blank" rel="noopener"><small>{i.kind}</small><span>{i.title}</span></a>)}</div>

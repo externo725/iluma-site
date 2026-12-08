@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import WaButton from '../components/WaButton.astro';
+import DeviceCard from '../components/DeviceCard.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../config';
+import { R } from '../lib/routes';
+import { abs, ORG_ID, breadcrumb, faqPage } from '../lib/schema';
+import { ya, da, dan } from '../lib/tr';
+import { cities, type City } from '../data/cities';
+import { getRegion } from '../data/regions';
+import { devices, getDevice } from '../data/devices';
+import { serviceItems } from '../data/services';
+
+export function getStaticPaths() {
+  return cities.map((c) => ({ params: { sehir: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: City };
+const reg = getRegion(c.region);
+const pick = getDevice(c.pick);
+const allDistricts = c.sides ? c.sides.flatMap((s) => s.districts) : c.districts;
+const crumbs: [string, string][] = [['Ana sayfa', R.home], ['Hizmet bölgeleri', R.areas], [`${reg.name} Bölgesi`, R.region(reg.slug)], [c.city, R.city(c.slug)]];
+const faq: [string, string][] = [
+  ...c.faq,
+  [`${da(c.city)} lazer epilasyon cihazı fiyatı ne kadar?`, `Fiyat; model, kampanya, takas ve taksit planına göre salonunuza özel hazırlanır. ${SITE.campaign.label} %${SITE.campaign.discount} indirim geçerli. WhatsApp'tan yazın, dakikalar içinde teklif gönderelim.`],
+];
+const svc = { '@context': 'https://schema.org', '@type': 'Service', name: `${c.city} lazer epilasyon cihazı satışı, kurulumu ve servisi`, url: abs(R.city(c.slug)), provider: { '@id': ORG_ID }, serviceType: 'Lazer epilasyon cihazı satışı, kurulumu ve teknik servis', areaServed: { '@type': 'AdministrativeArea', name: c.city, containsPlace: allDistricts.map((d) => ({ '@type': 'Place', name: d })) } };
+const near = cities.filter((x) => x.region === c.region && x.slug !== c.slug);
+const others = devices.filter((d) => d.slug !== pick.slug);
+const title = `${c.city} Lazer Epilasyon Cihazı: Satış, Kurulum, Servis`;
+---
+<Base title={title} description={`${c.city} güzellik merkezleri için lazer epilasyon cihazı: İLUMAX, İLUMA-PRO, İLUMA-ICE. ${ya(c.city)} teslimat, kurulum, eğitim ve teknik servis.`} schema={[breadcrumb(crumbs), svc, faqPage(faq)]}>
+  <section class="band page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">{c.city} · {reg.name} Bölgesi</span>
+      <h1>{c.city} lazer epilasyon cihazı</h1>
+      <p class="lead" style="margin:18px 0 26px">{c.intro}</p>
+      <div class="ctas"><WaButton text={`Merhaba, ${dan(c.city)} yazıyorum. Salonum için lazer epilasyon cihazı fiyatlarını öğrenmek istiyorum.`} label={`${c.city} için fiyat al`} variant="wa" /><a class="btn ghost" href={R.prices}>Fiyatı ne belirler?</a></div>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0"><div class="wrap trust">
+    <div><b>73 il</b><span>müşterimiz var</span></div>
+    <div><b>7/24</b><span>destek hattı</span></div>
+    <div><b>2 yıl</b><span>garanti</span></div>
+    <div><b>12 ay</b><span>peşinatsız taksit</span></div>
+  </div></section>
+  <section class="band alt"><div class="wrap split">
+    <div class="prose">
+      <h2>{da(c.city)} lazer epilasyon işi</h2>
+      {c.market.map((p) => <p>{p}</p>)}
+      <h2>{c.city} için önerimiz: <a href={R.device(pick.slug)}>{pick.name}</a></h2>
+      <p>{c.pickWhy}</p>
+      <h2>{ya(c.city)} teslimat, kurulum ve eğitim</h2>
+      <p>Siparişinizin ardından teslim tarihini sizinle birlikte planlıyoruz. Cihaz salonunuza ulaştığında kurulumu yapıyor, uygulayıcılarınıza cihaz kullanımı, seans ayarları ve günlük bakım konusunda eğitim veriyoruz. Kurulumdan sonra 7/24 destek hattımız her zaman açık.</p>
+      <h2>{da(c.city)} teknik servis</h2>
+      <p>{c.city} için 7/24 destek hattımız açık. Önce WhatsApp'tan gönderdiğiniz fotoğraf ve videoyla ön değerlendirme yapıyoruz; çoğu sorunu bu aşamada hızla tanımlıyoruz. Farklı marka diode lazer cihazlarına da servis veriyoruz.</p>
+      <ul>{serviceItems.map((s) => <li><a href={R.serviceItem(s.slug)}>{s.title}</a></li>)}</ul>
+      <h2>{da(c.city)} hizmet verdiğimiz ilçeler</h2>
+      {c.sides ? c.sides.map((s) => <><h3>{s.name}</h3><div class="chips">{s.districts.map((d) => <span>{d}</span>)}</div></>) : <div class="chips">{c.districts.map((d) => <span>{d}</span>)}</div>}
+      <p>Listede olmayan ilçeler dahil {c.city} genelindeki tüm salonlara hizmet veriyoruz.</p>
+    </div>
+    <aside class="aside">
+      <h3>{reg.name} Bölgesi</h3>
+      <a href={R.region(reg.slug)} style="display:block;padding:7px 0;color:var(--gold2)">Bölgedeki tüm iller →</a>
+      {near.map((n) => <a href={R.city(n.slug)} style="display:block;padding:7px 0;color:var(--ink)">{n.city} lazer epilasyon cihazı →</a>)}
+      <h3 style="margin-top:22px">Faydalı</h3>
+      <a href={R.prices} style="display:block;padding:7px 0;color:var(--ink)">Lazer epilasyon cihazı fiyatları →</a>
+      <a href={R.compare} style="display:block;padding:7px 0;color:var(--ink)">Modelleri karşılaştır →</a>
+      <a href={R.secondHand} style="display:block;padding:7px 0;color:var(--ink)">Takas ve ikinci el →</a>
+    </aside>
+  </div></section>
+  <section class="band"><div class="wrap"><h2>{c.city} için cihazlar</h2><p class="lead">Butona dokunduğunuzda WhatsApp mesajınız şehir ve cihaz adıyla hazır açılır.</p><div class="grid3" style="margin-top:24px"><DeviceCard d={pick} city={c.city} />{others.map((d) => <DeviceCard d={d} city={c.city} />)}</div></div></section>
+  <section class="band alt"><div class="wrap" style="max-width:900px"><h2>{c.city} hakkında sorular</h2><Faq items={faq} /></div></section>
+  <CtaBand title={`${c.city} için fiyatınız bir mesaj uzağınızda`} />
+</Base>

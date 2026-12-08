@@ -1,0 +1,12 @@
+---
+const { label = 'Kampanyanın bitmesine' } = Astro.props;
+---
+<div class="campaign-only">
+  {label && <span class="eyebrow">{label}</span>}
+  <div class="cd" role="timer" aria-label="Kampanya bitişine kalan süre">
+    <div><b data-cd="d">--</b><span>gün</span></div>
+    <div><b data-cd="h">--</b><span>saat</span></div>
+    <div><b data-cd="m">--</b><span>dakika</span></div>
+    <div><b data-cd="s">--</b><span>saniye</span></div>
+  </div>
+</div>

@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import WaButton from '../components/WaButton.astro';
+import Countdown from '../components/Countdown.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Calculator from '../components/Calculator.astro';
+import { SITE } from '../config';
+import { R } from '../lib/routes';
+import { abs, ORG_ID, breadcrumb, faqPage } from '../lib/schema';
+import { devices } from '../data/devices';
+
+const c = SITE.campaign;
+const crumbs: [string, string][] = [['Ana sayfa', R.home], ['Lazer epilasyon cihazı fiyatları', R.prices]];
+const faq: [string, string][] = [
+  ['Lazer epilasyon cihazı fiyatları neden sitede yazmıyor?', 'Fiyat; seçtiğiniz model, o anki kampanya, takas değeri ve taksit planına göre değişir. Sabit bir rakam yazmak yerine WhatsApp\'tan size özel teklifi dakikalar içinde gönderiyoruz. "0 TL" gibi yanıltıcı bir fiyat da göstermiyoruz.'],
+  ['En ucuz lazer epilasyon cihazı hangisi?', 'İLUMA modelleri içinde başlangıç için en bütçe dostu seçenek buz başlıklı İLUMA-ICE\'dır. Ancak sadece cihaz fiyatına değil, garanti, servis süresi ve yedek parçaya da bakmanızı öneririz.'],
+  ['Lazer epilasyon cihazı taksitle alınır mı?', 'Evet. Kredi kartına peşinatsız 12 ay vade farksız taksit uyguluyoruz.'],
+  ['Eski cihazımı verirsem fiyat düşer mi?', 'Evet. Eski cihazınızın takas değeri yeni cihazın fiyatından düşülür. Fotoğraf ve model bilgisini WhatsApp\'tan gönderin.'],
+  ['Fiyata kurulum ve eğitim dahil mi?', 'Evet. Cihaz salonunuza kurulur ve uygulayıcılarınıza kullanım eğitimi verilir.'],
+  [`Yıl sonu indirimi ne kadar?`, `${c.label} tüm İLUMA cihazlarında %${c.discount} indirim, 31 Aralık 2026 saat 23:59'a kadar geçerli.`],
+];
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Lazer epilasyon cihazı fiyatları: fiyatı ne belirler?', inLanguage: 'tr-TR', datePublished: '2026-12-02', dateModified: '2026-12-02', author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, mainEntityOfPage: abs(R.prices), image: abs('/og.jpg') };
+---
+<Base title="Lazer Epilasyon Cihazı Fiyatları 2027: Fiyatı Ne Belirler?" description="Lazer epilasyon cihazı fiyatlarını belirleyen 8 etken: başlık tipi, güç, soğutma, ekran ve kamera, garanti, servis, taksit ve takas. Size özel fiyatı 5 dakikada WhatsApp'tan alın." ogType="article" schema={[breadcrumb(crumbs), article, faqPage(faq)]}>
+  <section class="band page-hero">
+    <div class="wrap" style="max-width:960px">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">Fiyat rehberi</span>
+      <h1>Lazer epilasyon cihazı fiyatları: <i>fiyatı ne belirler?</i></h1>
+      <p class="lead" style="margin:18px 0 26px">Aynı görünen iki lazer cihazı arasında ciddi fiyat farkı olabilir. Bu sayfada fiyatı belirleyen etkenleri anlatıyoruz; böylece teklifleri doğru karşılaştırır, size özel fiyatı da birkaç dakikada WhatsApp'tan alırsınız.</p>
+      <Countdown />
+      <div class="ctas" style="margin-top:22px"><WaButton text="Merhaba, lazer epilasyon cihazı fiyatlarını ve kampanya koşullarını öğrenmek istiyorum." label={`%${c.discount} indirimli fiyatı öğren`} variant="wa" /><a class="btn ghost" href={R.compare}>Modelleri karşılaştır</a></div>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0"><div class="wrap split">
+    <article class="prose">
+      <nav class="toc" aria-label="İçindekiler"><b>İçindekiler</b>
+        <a href="#neden-fiyat-yok">Neden sitede fiyat yazmıyor?</a><a href="#etkenler">Fiyatı belirleyen 8 etken</a><a href="#toplam-maliyet">Cihaz fiyatı değil, toplam maliyet</a><a href="#nasil">Size özel fiyatı nasıl alırsınız?</a>
+      </nav>
+      <h2 id="neden-fiyat-yok">Neden sitede fiyat yazmıyor?</h2>
+      <p>Bir lazer epilasyon cihazının size maliyeti tek bir rakamdan ibaret değildir. Seçtiğiniz model, o anki kampanya, elinizdeki eski cihazın takas değeri ve taksit planı fiyatı değiştirir. Bu yüzden sabit bir liste fiyatı yazmak yerine teklifinizi size özel hazırlıyoruz. Bazı sitelerde gördüğünüz "0,00 TL" gibi yanıltıcı fiyatları da kullanmıyoruz.</p>
+      <h2 id="etkenler">Fiyatı belirleyen 8 etken</h2>
+      <h3>1. Başlık sayısı ve tipi</h3>
+      <p>Tek başlıklı cihazlar ile soğuk hava ve buz başlığı birlikte sunan çift başlıklı cihazlar farklı fiyatlanır. Soğuk hava başlığı geniş bölgelerde hız kazandırır, buz başlık temas soğutmasıyla hassas bölgelerde konfor sağlar. Çift başlıklı <a href={R.device('ilumax')}>İLUMAX</a> ikisini tek gövdede birleştirir.</p>
+      <h3>2. Lambanın kökeni</h3>
+      <p>Atışın üretildiği lamba cihazın kalbidir; kökeni ve kalitesi hem sonucu hem cihaz ömrünü etkiler. İLUMA cihazlarının tamamında orijinal İngiliz lambalı başlıklar kullanılır.</p>
+      <h3>3. Güç ve kapasitör</h3>
+      <p>Gücü yetersiz bir cihaz yoğun günlerde performans kaybeder. İLUMA modellerinin hepsi 2000 watt power ve 22.000 mikrofarad kapasitörle çalışır.</p>
+      <h3>4. Soğutma sistemi</h3>
+      <p>Müşteri konforu doğrudan soğutmaya bağlıdır. Yalnızca su soğutma kullanan sistemler ile su ve hava soğutmayı birlikte kullanan sistemler arasında fiyat farkı vardır. İLUMAX ve İLUMA-PRO'da su + hava soğutma -25 dereceye iner.</p>
+      <h3>5. Ekran, kamera ve donanım</h3>
+      <p>Ekran boyutu (10.4 veya 15.6 inç), cilt analiz kamerası ve yedek başlık gibi donanımlar fiyata yansır. Yedek başlık, bakım gerektiğinde işinizin durmamasını sağlar; <a href={R.device('iluma-pro')}>İLUMA-PRO</a> 1 adet yedek başlıkla gelir.</p>
+      <h3>6. Garanti ve teknik servis</h3>
+      <p>Garantinin süresi kadar neyi kapsadığı ve servisin kaç saatte geldiği de önemlidir. İLUMA cihazları 2 yıl garanti ve 7/24 destek hattıyla gelir.</p>
+      <h3>7. Ödeme koşulları</h3>
+      <p>Peşin fiyat ile taksitli fiyat arasındaki fark toplam maliyetinizi değiştirir. İLUMA'da kredi kartına peşinatsız 12 ay vade farksız taksit uygulanır; cihaz kendi kazancıyla ödenir.</p>
+      <h3>8. Takas ve kampanya</h3>
+      <p>Elinizde eski bir cihaz varsa <a href={R.secondHand}>takas değeri</a> fiyattan düşülür. {c.active && <>Şu anda {c.label.toLowerCase()} tüm cihazlarda %{c.discount} indirim geçerli; ayrıntılar <a href={R.campaign}>kampanya sayfasında</a>.</>}</p>
+      <h2 id="toplam-maliyet">Cihaz fiyatı değil, toplam maliyet</h2>
+      <p>Ucuz bir cihaz, servisi gecikiyorsa ya da parçası bulunmuyorsa pahalıya patlar: cihazın durduğu her gün, iptal edilen randevular demektir. Teklifleri karşılaştırırken şu soruları sorun: Garanti neyi kapsıyor? Servis kaç saatte geliyor? Yedek başlık var mı? Kurulum ve eğitim dahil mi? Cihaz kaç ayda kendini öder? Son soru için <a href="#kazanc">kazanç hesaplayıcımızı</a> kullanabilir ya da <a href={R.post('lazer-cihazi-kendini-kac-ayda-oder')}>bu yazıyı</a> okuyabilirsiniz.</p>
+      <h2 id="nasil">Size özel fiyatı nasıl alırsınız?</h2>
+      <ol>
+        <li>Aşağıdaki modellerden birinin butonuna dokunun; WhatsApp mesajınız cihaz adıyla hazır açılır.</li>
+        <li>Varsa ilinizi ve takas edeceğiniz cihazı yazın.</li>
+        <li>Kampanya ve taksit planıyla size özel teklifi dakikalar içinde gönderelim.</li>
+      </ol>
+    </article>
+    <aside class="aside">
+      <h3>Modellere göre fiyat sorun</h3>
+      {devices.map((d) => <div style="padding:12px 0;border-bottom:1px solid var(--line)"><a href={R.device(d.slug)} style="color:var(--ink);font-weight:700;text-decoration:none">{d.name}</a><p style="margin:4px 0 10px;font-size:14px;color:var(--mut)">{d.head} · {d.sessions}</p><WaButton device={d.name} label="Fiyatı sor" variant="wa" /></div>)}
+    </aside>
+  </div></section>
+  <section class="band alt" id="kazanc"><div class="wrap"><h2>Cihaz kendini kaç ayda öder?</h2><p class="lead">Kendi rakamlarınızla deneyin. Fiyatı ve taksit planını WhatsApp'tan size özel gönderiyoruz.</p><Calculator /></div></section>
+  <section class="band"><div class="wrap" style="max-width:900px"><h2>Fiyat hakkında sık sorulanlar</h2><Faq items={faq} /></div></section>
+  <CtaBand />
+</Base>

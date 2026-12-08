@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { R } from '../lib/routes';
+import { breadcrumb, faqPage } from '../lib/schema';
+import { faq } from '../data/content';
+import { devices } from '../data/devices';
+const crumbs: [string, string][] = [['Ana sayfa', R.home], ['Sık sorulanlar', R.faq]];
+const all = [...faq, ...devices.flatMap((d) => d.faq.slice(0, 1))];
+---
+<Base title="Lazer Epilasyon Cihazı Hakkında Sık Sorulan Sorular" description="Lazer epilasyon cihazı fiyatı, taksit, garanti, teknik servis, takas, kurulum ve eğitim hakkında sık sorulan sorular ve yanıtları." schema={[breadcrumb(crumbs), faqPage(all)]}>
+  <section class="band page-hero"><div class="wrap" style="max-width:900px"><Breadcrumbs items={crumbs} /><h1>Sık sorulan <i>sorular</i></h1><p class="lead">Aradığınız yanıt burada yoksa WhatsApp'tan yazın, hemen yanıtlayalım.</p></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap" style="max-width:900px"><Faq items={all} /></div></section>
+  <CtaBand />
+</Base>

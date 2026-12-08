@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { R } from '../../lib/routes';
+import { abs, breadcrumb } from '../../lib/schema';
+import { posts } from '../../data/blog';
+
+const crumbs: [string, string][] = [['Ana sayfa', R.home], ['Rehber', R.guide]];
+const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+const blog = { '@context': 'https://schema.org', '@type': 'Blog', name: 'İLUMA Rehber', url: abs(R.guide), blogPost: sorted.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: abs(R.post(p.slug)), datePublished: p.date })) };
+---
+<Base title="Rehber: Lazer Epilasyon Cihazı Seçimi ve Salon İşletmeciliği" description="Lazer epilasyon cihazı alırken dikkat edilecekler, cihazın kendini kaç ayda ödediği, buz başlık ve soğuk hava farkı, diode ve IPL karşılaştırması ve salon açma rehberleri." schema={[breadcrumb(crumbs), blog]}>
+  <section class="band page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">Rehber</span>
+      <h1>Cihaz almadan önce <i>okuyun</i></h1>
+      <p class="lead">Salon sahipleri için lazer epilasyon cihazı seçimi, yatırım hesabı ve işletmecilik üzerine kısa ve net yazılar.</p>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0"><div class="wrap cards">
+    {sorted.map((p) => <a href={R.post(p.slug)}><h3>{p.title}</h3><small>{p.description}</small></a>)}
+  </div></section>
+  <CtaBand />
+</Base>

@@ -1,0 +1,84 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import WaButton from '../../components/WaButton.astro';
+import Countdown from '../../components/Countdown.astro';
+import DeviceCard from '../../components/DeviceCard.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE } from '../../config';
+import { R } from '../../lib/routes';
+import { abs, ORG_ID, breadcrumb, faqPage } from '../../lib/schema';
+import { devices, type Device } from '../../data/devices';
+import { posts } from '../../data/blog';
+
+export function getStaticPaths() {
+  return devices.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+}
+const { d } = Astro.props as { d: Device };
+const og = await getImage({ src: d.image, width: 1200, format: 'jpeg', quality: 82 });
+const crumbs: [string, string][] = [['Ana sayfa', R.home], ['Lazer epilasyon cihazları', R.devices], [d.name, R.device(d.slug)]];
+const product = {
+  '@context': 'https://schema.org', '@type': 'Product',
+  '@id': abs(R.device(d.slug)) + '#urun',
+  name: d.name, description: d.description, image: abs(og.src), url: abs(R.device(d.slug)),
+  brand: { '@type': 'Brand', name: 'İLUMA' }, manufacturer: { '@id': ORG_ID }, category: 'Lazer epilasyon cihazı',
+  additionalProperty: d.specs.map(([k, v]) => ({ '@type': 'PropertyValue', name: k, value: v })),
+};
+const others = devices.filter((x) => x.slug !== d.slug);
+const related = posts.filter((p) => p.related.includes(d.slug)).slice(0, 3);
+---
+<Base title={d.seoTitle} description={d.seoDescription} image={og.src} ogType="product" schema={[product, breadcrumb(crumbs), faqPage(d.faq)]}>
+  <section class="band" style="padding-top:clamp(28px,4vw,56px)">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <div class="detail">
+        <div class="ph">
+          {SITE.campaign.active && <span class="badge campaign-only">%{SITE.campaign.discount} indirim</span>}
+          <Image src={d.image} alt={`${d.name} ${d.type.toLowerCase()}`} widths={[480, 760, 1100]} sizes="(max-width: 900px) 100vw, 50vw" format="webp" quality={80} loading="eager" fetchpriority="high" />
+        </div>
+        <div>
+          <span class="eyebrow">{d.type}</span>
+          <h1 style="font-size:clamp(40px,5vw,68px)">{d.name}</h1>
+          <p style="color:var(--gold2);font-size:18px;margin:10px 0 0">{d.tagline}</p>
+          <p class="lead" style="margin:14px 0 26px">{d.description}</p>
+          <Countdown />
+          <div class="ctas" style="margin-top:24px"><WaButton device={d.name} variant="wa" /><a class="btn ghost" href={`${R.prices}#kazanc`}>Kazancı hesapla</a></div>
+          <ul class="chk" style="margin-top:26px">
+            <li class="campaign-only">%{SITE.campaign.discount} yıl sonu indirimi, 31 Aralık'a kadar</li>
+            <li>Peşinatsız 12 ay vade farksız taksit</li>
+            <li class="campaign-only">Sedye, etejer, estetisyen koltuğu ve hydra facial hediye</li>
+            <li>Kurulum, uygulayıcı eğitimi ve 2 yıl garanti</li>
+            <li>Takas: eski cihazınızın değeri fiyattan düşülür</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band alt">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>{d.name} ile salonunuzda neler değişir?</h2>
+        {d.long.map((p) => <p>{p}</p>)}
+        <h2>Teknik özellikler</h2>
+        <table class="specs"><tbody>{d.specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}<tr><th scope="row">Kimler için</th><td>{d.best}</td></tr></tbody></table>
+      </div>
+      <aside class="aside">
+        <h3>Özet</h3>
+        <table class="specs"><tbody>
+          <tr><th>Başlık</th><td>{d.head}</td></tr>
+          <tr><th>Sonuç</th><td>{d.sessions}</td></tr>
+          <tr><th>Soğutma</th><td>{d.cooling}</td></tr>
+          <tr><th>Ekran</th><td>{d.screen}</td></tr>
+        </tbody></table>
+        <p style="margin-top:16px"><a href={R.compare} style="color:var(--gold2)">Diğer modellerle karşılaştır →</a><br /><a href={R.prices} style="color:var(--gold2)">Fiyatı ne belirler? →</a></p>
+        {related.length > 0 && <h3 style="margin-top:26px">İlgili yazılar</h3>}
+        {related.map((p) => <a href={R.post(p.slug)} style="display:block;padding:7px 0;color:var(--ink)">{p.title} →</a>)}
+      </aside>
+    </div>
+  </section>
+  <section class="band"><div class="wrap" style="max-width:900px"><h2>{d.name} hakkında sorular</h2><Faq items={d.faq} /></div></section>
+  <section class="band alt"><div class="wrap"><h2>Diğer modeller</h2><div class="grid3" style="margin-top:24px">{others.map((o) => <DeviceCard d={o} />)}</div></div></section>
+  <CtaBand device={d.name} title={`${d.name} fiyatını hemen öğrenin`} />
+</Base>

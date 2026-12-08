@@ -1,0 +1,37 @@
+---
+import { SITE, waLink } from '../config';
+---
+<div class="tool rv" id="calc" data-wa={SITE.whatsapp}>
+  <form class="calc" onsubmit="return false">
+    <label for="ca">Günlük lazer seansı <output id="cao">8</output></label>
+    <input type="range" id="ca" min="1" max="30" value="8" />
+    <label for="cb">Seans ücretiniz <output id="cbo">900 TL</output></label>
+    <input type="range" id="cb" min="300" max="3000" step="50" value="900" />
+    <label for="cc">Aylık çalışma günü <output id="cco">24</output></label>
+    <input type="range" id="cc" min="10" max="30" value="24" />
+  </form>
+  <div class="out" aria-live="polite">
+    <small>Aylık tahmini lazer cirosu</small>
+    <div class="big" id="cr1">172.800 TL</div>
+    <small>Yıllık: <b id="cr2">2.073.600 TL</b></small>
+    <a class="btn wa" id="crb" href={waLink()} target="_blank" rel="noopener" data-wa-track="hesaplayici">Bu rakamlarla fiyat ve taksit al</a>
+    <small style="margin-top:10px">Örnek hesaptır; kira, personel ve sarf giderleri düşülmemiştir.</small>
+  </div>
+</div>
+<script>
+  const root = document.getElementById('calc')!;
+  const fill = (r: HTMLInputElement) => r.style.setProperty('--p', ((+r.value - +r.min) / (+r.max - +r.min) * 100) + '%');
+  root.querySelectorAll<HTMLInputElement>('input[type=range]').forEach((r) => { fill(r); r.addEventListener('input', () => fill(r)); });
+  const wa = root.dataset.wa;
+  const g = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const tl = (n: number) => n.toLocaleString('tr-TR') + ' TL';
+  const run = () => {
+    const a = +g('ca').value, b = +g('cb').value, c = +g('cc').value, mo = a * b * c;
+    g('cao').textContent = String(a); g('cbo').textContent = tl(b); g('cco').textContent = String(c);
+    g('cr1').textContent = tl(mo); g('cr2').textContent = tl(mo * 12);
+    const msg = `Merhaba, salonumda günde ${a} lazer seansı yapıyorum (seans ücreti ${tl(b)}). Size uygun cihazın indirimli fiyatını ve taksit planını öğrenmek istiyorum.`;
+    (document.getElementById('crb') as HTMLAnchorElement).href = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
+  };
+  root.addEventListener('input', run);
+  run();
+</script>

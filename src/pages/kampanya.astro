@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Countdown from '../components/Countdown.astro';
+import WaButton from '../components/WaButton.astro';
+import DeviceCard from '../components/DeviceCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../config';
+import { R } from '../lib/routes';
+import { abs, ORG_ID, breadcrumb, faqPage } from '../lib/schema';
+import { devices } from '../data/devices';
+import { gifts } from '../data/content';
+
+const c = SITE.campaign;
+const crumbs: [string, string][] = [['Ana sayfa', R.home], ['Yıl sonu kampanyası', R.campaign]];
+const ev = { '@context': 'https://schema.org', '@type': 'SaleEvent', name: `${c.label} lazer epilasyon cihazlarında %${c.discount} indirim`, startDate: '2026-12-01T00:00:00+03:00', endDate: c.endsAt, eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode', location: { '@type': 'VirtualLocation', url: abs(R.campaign) }, organizer: { '@id': ORG_ID }, image: abs('/og.jpg'), description: `31 Aralık 2026'ya kadar İLUMA lazer epilasyon cihazlarında %${c.discount} indirim, peşinatsız 12 ay taksit ve hediye salon paketi.` };
+const faq: [string, string][] = [
+  ['Kampanya ne zaman bitiyor?', '31 Aralık 2026 saat 23:59\'da sona eriyor.'],
+  ['İndirim tüm modellerde geçerli mi?', `Evet. İLUMAX, İLUMA-PRO ve İLUMA-ICE modellerinin tamamında %${c.discount} indirim geçerli.`],
+  ['Takas ile birlikte kullanılabilir mi?', 'Evet. Eski cihazınızın takas değeri indirimli fiyattan ayrıca düşülür.'],
+];
+---
+<Base title={`Lazer Epilasyon Cihazında %${c.discount} Yıl Sonu İndirimi`} description={`31 Aralık'a kadar İLUMA lazer epilasyon cihazlarında %${c.discount} indirim, peşinatsız 12 ay vade farksız taksit, sedye, etejer, estetisyen koltuğu ve hydra facial hediye.`} schema={[breadcrumb(crumbs), ev, faqPage(faq)]}>
+  <section class="band page-hero" style="text-align:center">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">{c.label}</span>
+      <h1>Tüm cihazlarda <i>%{c.discount}</i> indirim</h1>
+      <p class="lead" style="margin:18px auto 30px">31 Aralık 2026, 23:59'a kadar. Peşinatsız 12 ay vade farksız taksit ve her cihazla hediye salon paketi.</p>
+      <div style="display:flex;justify-content:center"><Countdown label="" /></div>
+      <div class="ctas campaign-only" style="justify-content:center;margin-top:28px"><WaButton label="İndirimli fiyatı WhatsApp'tan al" variant="wa" /></div>
+      <p class="lead" style="margin:30px auto 0" hidden id="over">Bu kampanya sona erdi. Güncel fırsatlar için WhatsApp'tan yazın.</p>
+    </div>
+  </section>
+  <section class="band" style="padding-top:20px"><div class="wrap gift rv">
+    <div><h2>Kampanyada neler var?</h2><ul class="chk" style="margin-top:18px"><li>Tüm lazer cihazlarında %{c.discount} indirim</li><li>Peşinatsız 12 ay vade farksız taksit</li><li>Takasta eski cihazınızın değeri fiyattan düşülür</li><li>Kurulum ve uygulayıcı eğitimi</li></ul></div>
+    <div class="gl">{gifts.map((g) => <div><small>Hediye</small>{g}</div>)}</div>
+  </div></section>
+  <section class="band alt"><div class="wrap"><h2>Kampanyalı cihazlar</h2><div class="grid3" style="margin-top:24px">{devices.map((d) => <DeviceCard d={d} />)}</div></div></section>
+  <section class="band"><div class="wrap" style="max-width:900px"><h2>Kampanya hakkında</h2><Faq items={faq} /></div></section>
+  <CtaBand />
+</Base>
+<script>if (document.documentElement.classList.contains('campaign-over')) document.getElementById('over')!.hidden = false;</script>

@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DeviceCard from '../../components/DeviceCard.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Quiz from '../../components/Quiz.astro';
+import { R } from '../../lib/routes';
+import { abs, breadcrumb, faqPage } from '../../lib/schema';
+import { devices } from '../../data/devices';
+import { posts } from '../../data/blog';
+
+const crumbs: [string, string][] = [['Ana sayfa', R.home], ['Lazer epilasyon cihazları', R.devices]];
+const list = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Lazer epilasyon cihazları', url: abs(R.devices), mainEntity: { '@type': 'ItemList', itemListElement: devices.map((d, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(R.device(d.slug)), name: d.name })) } };
+const faq: [string, string][] = [
+  ['Hangi lazer epilasyon cihazı salonum için uygun?', 'Yoğun çalışan ve her bölgeye hizmet veren merkezlere çift başlıklı İLUMAX, hızlı sonuç ve yedek başlık isteyenlere İLUMA-PRO, hassas ciltlere ve bütçe dostu başlangıca İLUMA-ICE uygundur.'],
+  ['Cihaz fiyatları neden sitede yazmıyor?', 'Fiyat; seçtiğiniz model, kampanya, takas ve taksit planına göre salonunuza özel hazırlanır. WhatsApp\'tan yazdığınızda dakikalar içinde size özel teklif gönderiyoruz.'],
+  ['Kurulum ve eğitim fiyata dahil mi?', 'Evet. Cihaz salonunuza kurulur ve uygulayıcılarınıza kullanım eğitimi verilir.'],
+];
+---
+<Base title="Diode Lazer Epilasyon Cihazları: İLUMAX, PRO, ICE" description="Güzellik merkezleri için diode lazer epilasyon cihazı modelleri: çift başlıklı İLUMAX, soğuk hava başlıklı İLUMA-PRO ve buz başlıklı İLUMA-ICE. Özellikler, karşılaştırma ve %40 yıl sonu indirimi." schema={[breadcrumb(crumbs), list, faqPage(faq)]}>
+  <section class="band page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">Diode lazer</span>
+      <h1>Lazer epilasyon cihazları</h1>
+      <p class="lead">Üç İLUMA modeli de 2000 watt güç, -25 derece soğutma, cilt analiz kamerası ve 2 yıl garantiyle gelir. Farkı başlık tipinde ve seans hızındadır.</p>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0"><div class="wrap"><div class="grid3">{devices.map((d, i) => <DeviceCard d={d} eager={i === 0} />)}</div></div></section>
+  <section class="band alt">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>Hangi modeli seçmeliyim?</h2>
+        <ul>
+          {devices.map((d) => <li><a href={R.device(d.slug)}><b>{d.name}</b></a>: {d.best.toLowerCase()}. {d.head}, {d.sessions.toLowerCase()} dökülme.</li>)}
+        </ul>
+        <p>Fiyatı neyin belirlediğini <a href={R.prices}>lazer epilasyon cihazı fiyatları</a> sayfamızda anlattık. Emin değilseniz <a href="#cihaz-testi">30 saniyelik cihaz testini</a> yapın ya da <a href={R.compare}>üç modeli yan yana karşılaştırın</a>.</p>
+      </div>
+      <aside class="aside">
+        <h3>Satın almadan önce</h3>
+        {posts.slice(0, 4).map((p) => <a href={R.post(p.slug)} style="display:block;padding:8px 0;color:var(--ink)">{p.title} →</a>)}
+      </aside>
+    </div>
+  </section>
+  <section class="band" id="cihaz-testi"><div class="wrap"><h2>Salonunuza hangi cihaz uygun?</h2><p class="lead">Üç soruyu yanıtlayın, size uygun modeli önerelim. Cevaplarınız WhatsApp mesajınıza eklenir.</p><Quiz /></div></section>
+  <section class="band alt"><div class="wrap" style="max-width:900px"><h2>Sık sorulanlar</h2><Faq items={faq} /></div></section>
+  <CtaBand />
+</Base>

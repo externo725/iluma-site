@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import WaButton from '../../components/WaButton.astro';
+import DeviceCard from '../../components/DeviceCard.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { waLink } from '../../config';
+import { R } from '../../lib/routes';
+import { abs, ORG_ID, breadcrumb, faqPage } from '../../lib/schema';
+import { ya, da, dan, slugTr } from '../../lib/tr';
+import { regions, type Region } from '../../data/regions';
+import { cityByName } from '../../data/cities';
+import { devices } from '../../data/devices';
+
+export function getStaticPaths() {
+  return regions.map((r) => ({ params: { slug: `${r.slug}-lazer-epilasyon-cihazi` }, props: { r } }));
+}
+const { r } = Astro.props as { r: Region };
+const url = R.region(r.slug);
+const crumbs: [string, string][] = [['Ana sayfa', R.home], ['Hizmet bölgeleri', R.areas], [`${r.name} Bölgesi`, url]];
+const svc = { '@context': 'https://schema.org', '@type': 'Service', name: `${r.name} Bölgesi lazer epilasyon cihazı satışı ve servisi`, url: abs(url), provider: { '@id': ORG_ID }, serviceType: 'Lazer epilasyon cihazı satışı, kurulumu ve teknik servis', areaServed: r.provinces.map((p) => ({ '@type': 'AdministrativeArea', name: p })) };
+const faq: [string, string][] = [
+  [`${r.name} Bölgesi'ndeki tüm illere kurulum yapıyor musunuz?`, `Evet. ${r.provinces.join(', ')} illerinin tamamına teslimat, kurulum ve uygulayıcı eğitimi yapıyoruz.`],
+  ['Teknik servis ne kadar sürede gelir?', '7/24 destek hattımızdan önce uzaktan ön değerlendirme yapıyor, ardından en kısa sürede müdahale ediyoruz. Önce WhatsApp\'tan fotoğraf ve video ile ön değerlendirme yapıyoruz.'],
+  ['Fiyat nasıl öğrenilir?', 'WhatsApp\'tan ilinizi ve ilgilendiğiniz modeli yazın; kampanya, takas ve taksit planıyla size özel teklifi dakikalar içinde gönderelim.'],
+];
+const others = regions.filter((x) => x.slug !== r.slug);
+---
+<Base title={`${r.name} Bölgesi Lazer Epilasyon Cihazı: ${r.provinces.length} İl`} description={`${r.name} Bölgesi'nde ${r.provinces.length} ile lazer epilasyon cihazı satışı, teslimat, kurulum ve servis: ${r.provinces.slice(0, 5).join(', ')} ve diğerleri. Yıl sonu %40 indirim.`} schema={[breadcrumb(crumbs), svc, faqPage(faq)]}>
+  <section class="band page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">{r.name} Bölgesi · {r.provinces.length} il</span>
+      <h1>{r.name} Bölgesi'nde <i>lazer epilasyon cihazı</i></h1>
+      <p class="lead" style="margin:18px 0 26px">{r.intro}</p>
+      <WaButton text={`Merhaba, ${r.name} Bölgesi'nden yazıyorum. Lazer epilasyon cihazı fiyatlarını öğrenmek istiyorum.`} label="Fiyat al" variant="wa" />
+    </div>
+  </section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <p class="lead">{r.note}</p>
+    <nav class="chips" aria-label="İller">{r.provinces.map((p) => <a href={`#${slugTr(p)}`}>{p}</a>)}</nav>
+    <div class="provs">
+      {r.provinces.map((p) => { const c = cityByName(p); return (
+        <section id={slugTr(p)} class="prov">
+          <h2>{p} lazer epilasyon cihazı</h2>
+          <p>{ya(p)} İLUMA lazer epilasyon cihazı satışı, teslimat, kurulum ve uygulayıcı eğitimi. Teknik destek için 7/24 hattımız açık.</p>
+          <div class="prov-acts">
+            <a href={waLink(`Merhaba, ${dan(p)} yazıyorum. Salonum için lazer epilasyon cihazı fiyatını öğrenmek istiyorum.`, true)} target="_blank" rel="noopener" data-wa-track={`bolge-${slugTr(p)}`}>{p} için fiyat al</a>
+            {c && <a href={R.city(c.slug)}>{p} sayfası →</a>}
+          </div>
+        </section>); })}
+    </div>
+  </div></section>
+  <section class="band alt"><div class="wrap"><h2>Cihazlar</h2><div class="grid3" style="margin-top:24px">{devices.map((d) => <DeviceCard d={d} />)}</div></div></section>
+  <section class="band"><div class="wrap" style="max-width:900px"><h2>Sık sorulanlar</h2><Faq items={faq} />
+    <h3 style="margin-top:34px">Diğer bölgeler</h3><div class="chips">{others.map((o) => <a href={R.region(o.slug)}>{o.name}</a>)}</div></div></section>
+  <CtaBand />
+</Base>
