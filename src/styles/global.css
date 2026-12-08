@@ -721,3 +721,51 @@ html[data-theme=dark] img{color-scheme:normal}
 @media(max-width:360px){.contact-box>a::after,.contact-big a::after{display:none}.contact-box>a,.contact-big a{grid-template-columns:auto minmax(0,1fr)}.contact-box{padding:16px!important}}
 @media(max-width:760px){.mbar{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)!important}}
 @media(max-width:400px){.quick a{flex:1 1 100%!important}}
+
+/* ===================================================================
+   MOBİL ÖLÇEK v7: yazı, düğme ve boşluklar biraz küçük; cihaz fotoğrafları büyük
+   =================================================================== */
+@media(max-width:760px){
+  body{font-size:15px;line-height:1.55}
+  h1,.hero h1{font-size:clamp(25px,6.8vw,30px)!important}
+  .detail h1{font-size:clamp(30px,8.4vw,36px)!important}
+  h2{font-size:clamp(21px,5.7vw,24px)!important}
+  h3{font-size:17px}
+  .lead,.home-hero .sub{font-size:15px!important}
+  .band{padding:36px 16px}
+  .home-hero{padding:16px 16px 6px}
+  .top{min-height:56px;padding:5px 10px 5px 14px}
+  .logo img{height:38px!important}
+  .hdr-call,.menu-btn{width:42px!important;height:42px!important}
+  .btn,main .btn{min-height:46px!important;font-size:15px!important}
+  .ctas .btn{min-height:48px!important}
+  .mbar{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important}
+  .mbar a{min-height:46px!important;font-size:15px!important}
+  body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  .strip{font-size:12.5px;padding:7px 12px}
+  .offer{font-size:12.5px}
+  .facts-in div{padding:11px 12px}.facts-in b{font-size:16px}.facts-in span{font-size:12.5px}
+  .why2 li{padding:12px}.why2 b{font-size:14.5px}.why2 p{font-size:13px}
+  .process li{padding:13px 13px 13px 54px}.process li::before{left:14px;top:13px;font-size:19px}.process b{font-size:15px}.process p{font-size:13.5px}
+  .help a{padding:12px 14px}.help b{font-size:15px}.help span{font-size:13px}
+  .faq summary{font-size:15px!important;min-height:40px}
+  .contact-box{padding:16px}
+  .contact-box>a,.contact-big a{min-height:58px!important;padding:10px 12px!important}
+  .contact-box>a svg,.contact-big a svg{width:38px!important;height:38px!important;padding:9px!important}
+  .contact-box>a>span,.contact-big a>span{font-size:clamp(15px,4.3vw,17px)!important}
+  .nav>a{min-height:50px;font-size:16.5px}
+  .foot-m a{min-height:36px;font-size:13px;padding:0 12px}
+
+  /* Cihaz fotoğrafları: daha büyük, cihaz tam görünür */
+  .hh-img{aspect-ratio:4/4.5!important}
+  .hh-specs li{font-size:12px}.hh-specs b{font-size:14.5px}
+  .grid3:has(>.prod),.grid3.swipe{gap:10px}
+  .grid3>.prod{flex-basis:88%!important}
+  .prod .ph{aspect-ratio:4/4.6!important}
+  .prod .bd{padding:14px 14px 12px}
+  .prod h3{font-size:18px}.prod .tl{font-size:13px}.prod ul{font-size:13.5px;margin-bottom:12px}
+  .prod .acts .btn{min-height:46px!important;font-size:14.5px!important}
+  .detail .ph{height:min(66vh,520px)!important;aspect-ratio:auto}
+  .badge{font-size:12px;padding:3px 9px}
+}
+@media(max-width:760px){.grid3:has(>.prod),.grid3.swipe{margin:0 -16px!important;padding:2px 16px 6px!important}}
