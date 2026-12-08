@@ -66,4 +66,4 @@ Site cihazın ayarını izler: telefon veya bilgisayar karanlık moddaysa karanl
 
 ## Ölçüm ve KVKK
 
-`src/config.ts` içinde Meta, TikTok veya GA4 kimliği girildiğinde çerez bandı açılır; pikseller yalnızca "Kabul et" sonrası yüklenir. Her WhatsApp tıklaması "Contact" olayı olarak gönderilir.
+`src/config.ts` içinde Meta, TikTok, GA4, GTM veya Google Ads kimliği girildiğinde çerez bandı açılır; pikseller yalnızca "Kabul et" sonrası yüklenir (Google Consent Mode v2 varsayılanı "reddedildi"). Her WhatsApp ve telefon tıklaması Meta/TikTok'a "Contact", GA4'e `whatsapp_click` / `phone_click`, Google Ads'e ise `googleAds` alanındaki etiketle dönüşüm olarak gönderilir. Reklamdan gelen ziyaretçinin UTM / gclid bilgisi oturum boyunca saklanır ve WhatsApp mesajının sonuna kısa bir "(Ref: kaynak / kampanya)" notu eklenir. Search Console, Bing ve Yandex doğrulama kodları `verify` alanına yazılır.

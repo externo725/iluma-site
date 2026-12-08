@@ -27,7 +27,7 @@ const faq: [string, string][] = [
 ];
 const others = regions.filter((x) => x.slug !== r.slug);
 ---
-<Base title={`${r.name} Bölgesi Lazer Epilasyon Cihazı: ${r.provinces.length} İl`} description={`${r.name} Bölgesi'nde ${r.provinces.length} ile lazer epilasyon cihazı satışı, teslimat, kurulum ve servis: ${r.provinces.slice(0, 5).join(', ')} ve diğerleri. Yıl sonu %40 indirim.`} schema={[breadcrumb(crumbs), svc, faqPage(faq)]}>
+<Base title={`${r.name} Bölgesi Lazer Epilasyon Cihazı: ${r.provinces.length} İl`} description={`${r.name} Bölgesi'nde ${r.provinces.length} ile lazer epilasyon cihazı satışı, teslimat, kurulum ve servis: ${r.provinces.slice(0, 4).join(', ')} ve diğerleri. %40 indirim.`} schema={[breadcrumb(crumbs), svc, faqPage(faq)]}>
   <section class="band page-hero">
     <div class="wrap">
       <Breadcrumbs items={crumbs} />

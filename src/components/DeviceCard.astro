@@ -12,7 +12,7 @@ const text = city ? `Merhaba, ${dan(city)} yazıyorum. ${d.name} cihazının %${
 <article class="prod rv">
   {SITE.campaign.active && <span class="badge campaign-only">%{SITE.campaign.discount} indirim</span>}
   <a class="ph" href={R.device(d.slug)} tabindex="-1" aria-hidden="true">
-    <Image src={d.image} alt="" widths={[360, 540, 760]} sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 380px" loading={eager ? 'eager' : 'lazy'} format="webp" quality={78} />
+    <Image src={d.image} alt={`${d.name} ${d.type.toLocaleLowerCase("tr")}`} widths={[360, 540, 760]} sizes="(max-width:760px) 84vw, (max-width:900px) 46vw, 380px" loading={eager ? 'eager' : 'lazy'} format="webp" quality={78} />
   </a>
   <div class="bd">
     <h3><a href={R.device(d.slug)}>{d.name}</a></h3>

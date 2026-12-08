@@ -36,11 +36,28 @@ export const SITE = {
     label: 'Yıl sonuna özel',
   },
 
-  // Ölçüm kimlikleri — boş bırakılanlar sayfaya hiç eklenmez
+  // Ölçüm kimlikleri — boş bırakılanlar sayfaya hiç eklenmez.
+  // Pikseller yalnızca ziyaretçi çerez bandında "Kabul et" dedikten sonra yüklenir.
   analytics: {
-    metaPixelId: '',
-    tiktokPixelId: '',
-    ga4Id: '',
+    metaPixelId: '',   // ör. '123456789012345'
+    tiktokPixelId: '', // ör. 'C1ABCDEF2GHIJK3LMNOP'
+    ga4Id: '',         // ör. 'G-XXXXXXXXXX'
+    gtmId: '',         // isteğe bağlı, ör. 'GTM-XXXXXXX' (doluysa olaylar dataLayer'a da gider)
+  },
+
+  // Arama motoru doğrulama kodları (Search Console / Bing / Yandex "HTML etiketi" yöntemindeki content değeri)
+  verify: {
+    google: '',
+    bing: '',
+    yandex: '',
+  },
+
+  // Google Ads dönüşümleri — Ads panelinde "Dönüşümler" altında oluşturulan kimlik ve etiketler.
+  // Boşken hiçbir Ads kodu yüklenmez.
+  googleAds: {
+    id: '',             // ör. 'AW-123456789'
+    whatsappLabel: '',  // WhatsApp tıklaması dönüşüm etiketi, ör. 'AbCdEfGhIjk'
+    phoneLabel: '',     // Telefon tıklaması dönüşüm etiketi
   },
 };
 

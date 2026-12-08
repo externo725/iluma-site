@@ -10,7 +10,7 @@ const crumbs: [string, string][] = [['Ana sayfa', R.home], ['Rehber', R.guide]];
 const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
 const blog = { '@context': 'https://schema.org', '@type': 'Blog', name: 'İLUMA Rehber', url: abs(R.guide), blogPost: sorted.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: abs(R.post(p.slug)), datePublished: p.date })) };
 ---
-<Base title="Rehber: Lazer Epilasyon Cihazı Seçimi ve Salon İşletmeciliği" description="Lazer epilasyon cihazı alırken dikkat edilecekler, cihazın kendini kaç ayda ödediği, buz başlık ve soğuk hava farkı, diode ve IPL karşılaştırması ve salon açma rehberleri." schema={[breadcrumb(crumbs), blog]}>
+<Base title="Rehber: Lazer Epilasyon Cihazı Seçimi ve Salon İşletmeciliği" description="Lazer epilasyon cihazı alırken dikkat edilecekler, kendini kaç ayda ödediği, buz başlık ve soğuk hava farkı, diode ve IPL karşılaştırması, salon açma rehberi." schema={[breadcrumb(crumbs), blog]}>
   <section class="band page-hero">
     <div class="wrap">
       <Breadcrumbs items={crumbs} />
