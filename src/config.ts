@@ -6,7 +6,7 @@ export const SITE = {
   name: 'İLUMA Medical Technologies',
   short: 'İLUMA',
   slogan: 'Güzellik güçtür, gücünü koru.',
-  url: 'https://www.ilumamedikal.com', // alan adınız belli olunca değiştirin
+  url: 'https://www.ilumamedical.com',
 
   // WhatsApp: ülke koduyla, boşluksuz (katalogdaki numara — onay bekliyor)
   whatsapp: '905340372129',

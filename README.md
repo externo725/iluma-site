@@ -34,7 +34,7 @@ Her `main` dalına gönderimde `.github/workflows/deploy.yml` siteyi derleyip Gi
 2. Alan adınızı alın (ör. ilumamedikal.com) ve alan adı panelinde DNS kayıtlarını girin:
    - `www` için **CNAME** → `<github-kullanici-adiniz>.github.io`
    - kök alan (`@`) için **A** kayıtları → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-3. `public/CNAME` dosyasına alan adınızı yazın (şu an `www.ilumamedikal.com`), `src/config.ts` içindeki `url` ve `public/robots.txt` adresini aynı yapın.
+3. `public/CNAME` dosyasına alan adınızı yazın (şu an `www.ilumamedical.com`), `src/config.ts` içindeki `url` ve `public/robots.txt` adresini aynı yapın.
 4. Settings → Pages → Custom domain alanına aynı adresi girin, DNS doğrulanınca **Enforce HTTPS** kutusunu işaretleyin.
 5. Google Search Console'a siteyi ekleyip `sitemap-index.xml` adresini gönderin.
 
