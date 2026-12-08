@@ -156,12 +156,14 @@ const nav: [string, string][] = [
   <footer class="foot"><div class="foot-in">
     <div>
       <a class="logo" href={R.home}><img class="on-light" src="/logo-dark.webp" alt="İLUMA Medical Technologies" width="492" height="200" loading="lazy" /><img class="on-dark" src="/logo-light.webp" alt="" width="492" height="200" loading="lazy" /></a>
-      <p style="margin-top:14px">{SITE.slogan} Güzellik merkezleri için lazer epilasyon cihazları, kurulum, eğitim ve teknik servis. Adana merkezli; Türkiye geneline satış, teslimat ve kurulum.</p>
+      <p style="margin-top:14px">{SITE.slogan}<span class="foot-long"> Güzellik merkezleri için lazer epilasyon cihazları, kurulum, eğitim ve teknik servis. Adana merkezli; Türkiye geneline satış, teslimat ve kurulum.</span></p>
+      <nav class="foot-m" aria-label="Alt menü"><a href={R.devices}>Cihazlar</a><a href={R.campaign}>Kampanya</a><a href={R.service}>Teknik servis</a><a href={R.areas}>Bölgeler</a><a href={R.contact}>İletişim</a><a href={R.privacy}>KVKK</a></nav>
       <div class="icons">
         <a href={SITE.social.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="ig" /></a>
         <a href={SITE.social.tiktok} target="_blank" rel="noopener" aria-label="TikTok"><Icon name="tt" /></a>
         <a href={waLink()} target="_blank" rel="noopener" aria-label="WhatsApp" data-wa-track="alt-ikon"><Icon name="wa" /></a>
       </div>
+      <span class="foot-copy">© {new Date().getFullYear()} {SITE.name}</span>
     </div>
     <div><h4>Cihazlar</h4>{devices.map((d) => <a href={R.device(d.slug)}>{d.name}</a>)}<a href={R.compare}>Karşılaştırma</a><a href={R.prices}>Cihaz fiyatları</a><a href={R.campaign}>Yıl sonu kampanyası</a><a href={R.secondHand}>İkinci el ve takas</a></div>
     <div><h4>Teknik servis</h4><a href={R.service}>Tüm servis hizmetleri</a>{serviceItems.map((s) => <a href={R.serviceItem(s.slug)}>{s.title}</a>)}</div>
@@ -205,8 +207,27 @@ const nav: [string, string][] = [
     };
     if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); }
     // görünme
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 });
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm) {
+      // Kaydırdıkça beliren öğeler (hero hariç); aynı satırdakiler sırayla gelir
+      document.querySelectorAll<HTMLElement>('main .band h2, main .band .lead, .why2 li, .process li, .help, .facts-in > div, .contact-box, .contact-big a, .contact-grid > *, .quick a, .faq details, .finance, .cards a, .quote, .prov, .chk li, .gl > div, .cmp-cards article').forEach((el) => {
+        if (el.closest('.home-hero') || el.classList.contains('rv')) return;
+        el.classList.add('rv');
+        const i = [...(el.parentElement?.children || [])].indexOf(el);
+        el.style.setProperty('--d', Math.min(i, 5) * 70 + 'ms');
+      });
+    }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     document.querySelectorAll('.rv').forEach((e) => io.observe(e));
+    // Rakamlar ekrana girince sayarak artar (ör. "73 ilde")
+    const co = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return; co.unobserve(e.target);
+      const el = e.target as HTMLElement; const m = el.textContent!.match(/^(\d+)(.*)$/s); if (!m || calm) return;
+      const end = +m[1], rest = m[2], t0 = performance.now(), dur = 1100;
+      const step = (t: number) => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + rest; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), { threshold: 0.6 });
+    document.querySelectorAll('.facts-in b, .trust b').forEach((e) => co.observe(e));
     // yana kaydırmalı kartlar: nokta göstergesi
     document.querySelectorAll<HTMLElement>('[data-swipe]').forEach((el) => {
       const dots = el.nextElementSibling?.classList.contains('swipe-dots') ? [...el.nextElementSibling.children] : [];
